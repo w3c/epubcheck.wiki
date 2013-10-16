@@ -1,6 +1,6 @@
 ## Introduction
 
-The EpubCheck tool is an application that can be run at a command line and that provides for validation of EPUB documents.  
+The EpubCheck tool is an application that can be run as a command line and that provides for validation of EPUB documents.  
 
 ## How EpubCheck Processes an EPUB Document
 
