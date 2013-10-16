@@ -15,23 +15,23 @@ Sometimes a document does not use that attribute explicitly, yet this problem is
  Unrecognized element. For instance, XHTML does not have font element, CSS should be used instead.
  * ` element "xxx" from namespace "xxx" not allowed in this context`  
  The element is used in the context which is not appropriate. For instance, XHTML `tr` element is used outside of the `table`.
-  * ` unfinished element`  
+ * ` unfinished element`  
  An element does not contain something that it must contain. For instance, XHTML `head` element which does not contain `title` element.
-  * ` mimetype entry missing or not the first in archive`  
+ * ` mimetype entry missing or not the first in archive`  
  A valid EPUB file must contain an uncompressed file named mimetype as a first entry in the zip archive. That file must contain EPUB mime type (`application/epub+zip`).
-  * ` mimetype contains wrong type (application/epub+zip expected)`  
+ * ` mimetype contains wrong type (application/epub+zip expected)`  
  Either mimetype is wrong or mimetype does not start at the proper byte offset in the archive. (OCF spec requires it to start at offset 38).
-  * ` empty media-type attribute`  
+ * ` empty media-type attribute`  
  The media-type attribute is empty ("") or missing, which is not allowed.
-  * ` invalid content for media-type attribute`  
+ * ` invalid content for media-type attribute`  
  The content of the `media-type` attribute does not conform to the requirements set fourth in RFC4288 Section 4.2. Usually, this is because it contains an invalid character or does not have `type/subtype` separated by forward slash.
-  * ` 'XXX' is not a permissible spine media-type`  
+ * ` 'XXX' is not a permissible spine media-type`  
  According to the OPF spec, only OCF Content Documents are allowed to be referenced in the spine (OPF Spec, Section 4.2). This error is reported when a non-OCF Content Document media-type is referenced in the spine.
-  * ` warning: use of non-registered URI schema type in href: XXX`  
+ * ` warning: use of non-registered URI schema type in href: XXX`  
  The validator will generate a warning whenever it finds an `href` that references a non-registered schema-type. The list of registered schema types is kept as a resource called `registeredSchemas.txt` in the `com.adobe.epubcheck.ops` package (you can add your own, but make sure to follow the format listed)
-  * ` The "id" attribute does not have a unique value!`  
+ * ` The "id" attribute does not have a unique value!`  
  This error is generated when the schematron assertion of unique `id` attribute values in the content OPF file fails.
-  * ` assertion failed: different playOrder values ... that refer to same target`  
+ * ` assertion failed: different playOrder values ... that refer to same target`  
  duplicate items in the TOC that point to the same piece of content, but have different `playOrder` assigned to them
-  * ` org.xml.sax.SAXParseException: no implementation available for schema language with namespace URI "http://www.ascc.net/xml/schematron"`  
+ * ` org.xml.sax.SAXParseException: no implementation available for schema language with namespace URI "http://www.ascc.net/xml/schematron"`  
  EpubCheck is quite strict about where its lib/ directory resides. In most configurations, `lib/saxon.jar` **must** be in the same directory as the EpubCheck jar file.
