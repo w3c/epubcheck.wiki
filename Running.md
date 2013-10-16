@@ -1,5 +1,3 @@
-# Running EpubCheck 
-
 To run the tool you need Java (1.6 or above). Any Operating System should do.
 
 EpubCheck is a command line tool, all detected errors are simply printed to `stderr` output stream
