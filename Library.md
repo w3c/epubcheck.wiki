@@ -14,7 +14,7 @@ EpubCheck epubcheck = new EpubCheck(epubFile);
 Boolean result = epubcheck.validate();
 ```
 
-`Report` is an interface that you can implement to get a list of the errors and warnings reported by the validation engine (instead of the error list being printed out on `stderr`). See also how to [customize the validation report](Extraction#customizing-the-Report).
+`Report` is an interface that you can implement to get a list of the errors and warnings reported by the validation engine (instead of the error list being printed out on `stderr`). See also how to [customize the validation report](Extraction#customizing-the-report).
 
 The default ZIP distribution contains all you need to use EpubCheck as a library.
 
