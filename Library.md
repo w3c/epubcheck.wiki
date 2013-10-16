@@ -1,5 +1,3 @@
-# Using EpubCheck as a library 
-
 ## Usage
 
 You can use EpubCheck as a library in your Java application. EpubCheck public interfaces can be found in the `com.adobe.epubcheck.api` package. The `EpubCheck` class can be used to instantiate a validation engine. Use one of its constructors and then call `validate()` method.
@@ -16,16 +14,16 @@ EpubCheck epubcheck = new EpubCheck(epubFile);
 Boolean result = epubcheck.validate();
 ```
 
-*`Report`* is an interface that you can implement to get a list of the errors and warnings reported by the validation engine (instead of the error list being printed out on `stderr`). See also how to [customize the validation report](Extraction#Customizing-the-Report).
+`Report` is an interface that you can implement to get a list of the errors and warnings reported by the validation engine (instead of the error list being printed out on `stderr`). See also how to [customize the validation report](Extraction#customizing-the-Report).
 
-Regular `.jar` download contains all you need to use EpubCheck as a library.
+The default ZIP distribution contains all you need to use EpubCheck as a library.
 
 
 ## Dependency Information
 
 EpubCheck `jar` releases are available in the [Maven Central Repository](http://search.maven.org/#search%7Cga%7C1%7Ca%3A%22epubcheck%22).
 
-To use it as a library in a Java project, use the dependency information matching your build tool
+To use it as a library in your project, use the dependency information matching your build tool
 
 ### Apache Maven
 
@@ -39,7 +37,7 @@ To use it as a library in a Java project, use the dependency information matchin
 
 ### Apache Buildr
 
-```
+```ruby
 'org.idpf:epubcheck:jar:3.0.1'
 ```
 
