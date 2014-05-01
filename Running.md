@@ -2,7 +2,7 @@ To run the tool you need Java (1.6 or above). Any Operating System should do.
 
 EpubCheck is a command line tool, all detected errors are simply printed to `stderr` output stream
 
-_There's no native GUI – however, there are some thirdparty apps offering a GUI. See the [third-party apps](Running#third-party-apps) section for further details._
+_There's no native GUI – however, there are some thirdparty apps offering a GUI. See the [[GUI wiki page|GUI]] for further details._
 
 
 ## Running from Commandline 
