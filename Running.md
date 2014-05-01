@@ -48,11 +48,3 @@ When using expanded mode, there's an optional flag `-save` to save the created a
  * `-out file.xml` outputs an assessment XML document
  * `-quiet` or `-q` outputs only if there is any warning or error
  * `-help`, `--help` or `-?` displays a help message
-
-## Third-party apps
-
-There are a bunch of third-party apps which offer a graphical user interface (_GUI_) for EpubCheck. You don't need any commandline or 'developer' knowledge to use them...
- * [pagina EPUB-Checker](http://www.pagina-online.de/produkte/epub-checker/)
- * [Rainwater Soft ePubChecker](http://www.rainwater-soft.com/epubchecker/) _(seems to be deprecated)_
-
-If you know of more, just let us know...
