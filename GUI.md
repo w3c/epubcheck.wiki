@@ -6,5 +6,6 @@ There are a bunch of third-party apps which offer a graphical user interface (_G
 
  * [pagina EPUB-Checker](http://www.pagina-online.de/produkte/epub-checker/) for Windows / Mac / Linux
  * [ePub Checker](https://itunes.apple.com/us/app/epub-checker/id453480324) for Mac _(Mac App Store only)_
+ * [epubcheck GUI](http://www.publishing-systems.org/downloads.php) for Linux / Windows ([video tutorial](https://vimeo.com/132641131))
 
 If you know of more, let us know...
