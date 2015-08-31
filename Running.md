@@ -23,11 +23,11 @@ java -jar epubcheck-3.0.1.jar file.epub -profile PROFILE
 
 Current profiles include:
 
-* `default`: the default validation profile
-* `dict`: validates against the [EPUB Dictionaries and Glossaries](http://www.idpf.org/epub/dict/epub-dict.html) specification
-* `edupub`: validates against the [EDUPUB Profile](http://www.idpf.org/epub/profiles/edu/spec/)
-* `idx`: validates against the [EPUB Indexes](http://www.idpf.org/epub/idx/epub-indexes.html) specification
-* `preview`: validates against the [EPUB Previews](http://www.idpf.org/epub/previews/) specification
+* **`default`**: the default validation profile
+* **`dict`**: validates against the [EPUB Dictionaries and Glossaries](http://www.idpf.org/epub/dict/epub-dict.html) specification
+* **`edupub`**: validates against the [EDUPUB Profile](http://www.idpf.org/epub/profiles/edu/spec/)
+* **`idx`**: validates against the [EPUB Indexes](http://www.idpf.org/epub/idx/epub-indexes.html) specification
+* **`preview`**: validates against the [EPUB Previews](http://www.idpf.org/epub/previews/) specification
 
 Note: In most cases, it is not required to specify the validation profile explicitly, as it will automatically be set according to `dc:type` metadata in the Publication. Setting the profile explicitly can be useful to detect when such `dc:type` metadata is missing, or to validate single files (see next section).
 
