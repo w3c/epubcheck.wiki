@@ -1,6 +1,6 @@
 # How to Build EpubCheck
 
-EpubCheck is built with [Apache Maven](http://maven.apache.org/) (version 3 or higher is recommended).
+EpubCheck is built with [Apache Maven](http://maven.apache.org/) (version 3 or higher is recommended). Building requires a Java 7 JDK.
 
 To build the EpubCheck `jar` or `ZIP` distribution, run:
 
