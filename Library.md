@@ -31,36 +31,36 @@ To use it as a library in your project, use the dependency information matching 
 <dependency>
     <groupId>org.idpf</groupId>
     <artifactId>epubcheck</artifactId>
-    <version>3.0.1</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
 ### Apache Buildr
 
 ```ruby
-'org.idpf:epubcheck:jar:3.0.1'
+'org.idpf:epubcheck:jar:4.0.0'
 ```
 
 ### Apache Ivy
 
 ```xml
-<dependency org="org.idpf" name="epubcheck" rev="3.0.1" />
+<dependency org="org.idpf" name="epubcheck" rev="4.0.0" />
 ```
 
 ### Gradle
 
 ```groovy
-compile group: 'org.idpf', name: 'epubcheck', version: '3.0.1'
+compile group: 'org.idpf', name: 'epubcheck', version: '4.0.0'
 ```
 
 ### Grails
 
 ```groovy
-compile 'org.idpf:epubcheck:3.0.1'
+compile 'org.idpf:epubcheck:4.0.0'
 ```
 
 ### Scala SBT
 
 ```scala
-libraryDependencies += "org.idpf" % "epubcheck" % "3.0.1"
+libraryDependencies += "org.idpf" % "epubcheck" % "4.0.0"
 ```
