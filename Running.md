@@ -1,16 +1,23 @@
-To run the tool you need Java (1.7 or above). Any Operating System should do.
+EpubCheck is a command line tool, all detected errors are simply printed to `stderr` output stream.
 
-EpubCheck is a command line tool, all detected errors are simply printed to `stderr` output stream
+There's no native GUI – however, there are some thirdparty apps offering a GUI. See the [[GUI wiki page|GUI]] for further details.
 
-_There's no native GUI – however, there are some thirdparty apps offering a GUI. See the [[GUI wiki page|GUI]] for further details._
+## System prerequisites
 
+To run the tool you need Java *(1.6 or above, 1.7+ recommended)*. Any Operating System should do.
+
+**Note on Java:**
+> You need at least JRE or JDK 1.6 to run EpubCheck on the commandline. However, starting with EpubCheck 4.0 we *recommend* Java 1.7 or 1.8 to be able to run advanced image checks (Java 1.6 doesn't support those).
+
+**Note on Java on Mac OS X:**
+> Due to the change in ownership of the Apple Java version from Apple to Oracle, Java 1.6 (Apple) and Java 1.7+ (Oracle) are kind of incompatible to each other. To run EpubCheck with advanced image checks in a Mac OS X Terminal, the [Oracle JDK 1.7+](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) is required!
 
 ## Running from the command line 
 
 ### Validating a packaged EPUB
 
 ```
-java -jar epubcheck-3.0.1.jar file.epub
+java -jar epubcheck.jar file.epub
 ```
 
 ### Specifying a validation profile
@@ -18,7 +25,7 @@ java -jar epubcheck-3.0.1.jar file.epub
 It is possible to specify a validation profile to validate an EPUB (or single file thereof) against a specific IDPF specification.
 
 ```
-java -jar epubcheck-3.0.1.jar file.epub -profile PROFILE
+java -jar epubcheck.jar file.epub -profile PROFILE
 ```
 
 Current profiles include:
@@ -34,7 +41,7 @@ Note: In most cases, it is not required to specify the validation profile explic
 ### Validating a single file
 
 ```
-java -jar epubcheck-3.0.1.jar singleFile -mode MODE -v VERSION -profile PROFILE
+java -jar epubcheck.jar singleFile -mode MODE -v VERSION -profile PROFILE
 ```
 
  * **MODE** must be one of the following:
@@ -56,7 +63,7 @@ _Note that when validating a single file, only a subset of the available tests i
 ### Validating an "expanded" (i.e. unzipped) EPUB
 
 ```
-java -jar epubcheck-3.0.1.jar folder/ -mode exp [-save]
+java -jar epubcheck.jar folder/ -mode exp [-save]
 ```
 
 When using expanded mode, there's an optional flag `-save` to save the created archive upon validation.
