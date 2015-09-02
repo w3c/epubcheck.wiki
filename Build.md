@@ -23,3 +23,9 @@ $ mvn clean install
 ## Using Eclipse
 
 To configure EpubCheck as a project in the Eclipse IDE, the recommened appraoch is to import it as an "Existing Maven Project". Select `File > Import... > Maven > Existing Maven Projects` then browse for the directory containing the `pom.xml` file (where you checked out the git repository) and select `Finish`.
+
+## Continuous Integration
+
+The EpubCheck project uses [Travis CI](https://travis-ci.org/IDPF/epubcheck) to automatically run tests on `master` branch and contributed PullRequests
+
+[![Build Status](https://travis-ci.org/IDPF/epubcheck.svg?branch=master)](https://travis-ci.org/IDPF/epubcheck/)
