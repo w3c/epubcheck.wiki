@@ -46,4 +46,10 @@ If you don't want to join Transifex you can manually translate EpubCheck message
 
 to `MessageBundle_XX.properties` or `messages_XX.properties` in its respective folder and start translating.
 
+#### Testing
+
+When testing your translation on a system whose locale doesn't match the translation locale (e.g. translating *pt_BR* on a *en_US* system), try adding `-Duser.language=xx -Duser.country=XX` to your `java` or `mvn` commandline call – e.g. `java -Duser.language=pt -Duser.country=BR -jar epubcheck.jar test.epub` for trying to test your new 'brasilian portuguese' translation.
+
+#### Pull Request
+
 When you're finished with translation, please send us a PullRequest with your changes and /CC `@tofi86`.
