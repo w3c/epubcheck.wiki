@@ -9,7 +9,7 @@ The new `-out` argument can be used to output a xml file containing some informa
 
 Calling `java -jar epubcheck.jar -out output.xml file.epub` will generate the file `output.xml` containing information on the `file.epub`, e.g. the EPUB version (`<version>3.0.1</version>`), validation status (`<status>Not well-formed</status>` or `<status>Well-formed</status>`) metadata information (in `properties/property` elements) and error or warning messages.
 
-An example XML output can be found [here](https://github.com/IDPF/epubcheck/blob/master/src/test/resources/com/adobe/epubcheck/test/opf/Missing_Spine_epub3_expected_results.xml). The following is a snippet of the example file with errors and warnings:
+Two example XML outputs can be found here: [invalid with hints](https://github.com/IDPF/epubcheck/blob/master/src/test/resources/com/adobe/epubcheck/test/opf/Missing_Spine_epub3_expected_results.xml), [valid with hints](https://github.com/IDPF/epubcheck/blob/master/src/test/resources/com/adobe/epubcheck/test/opf/Publication_Metadata_epub3_expected_results.xml). The following is a snippet of the example file with errors and warnings:
 
 ```xml
 …
