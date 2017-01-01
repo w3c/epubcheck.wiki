@@ -7,7 +7,21 @@ This extraction is available in two flavors depending whether you only want to u
 
 The new `-out` argument can be used to output a xml file containing some information extracted from the input EPUB file.
 
-Calling `java -jar epubcheck.jar -out output.xml file.epub` will generate the file `output.xml` containing information on the `file.epub`.
+Calling `java -jar epubcheck.jar -out output.xml file.epub` will generate the file `output.xml` containing information on the `file.epub`, e.g. the EPUB version (`<version>3.0.1</version>`), validation status (`<status>Not well-formed</status>` or `<status>Well-formed</status>`) metadata information (in `properties/property` elements) and error or warning messages.
+
+An example XML output can be found [here](https://github.com/IDPF/epubcheck/blob/master/src/test/resources/com/adobe/epubcheck/test/opf/Missing_Spine_epub3_expected_results.xml). The following is a snippet of the example file with errors and warnings:
+
+```xml
+…
+<messages>
+  <message severity="error" subMessage="OPF-019">OPF-019, FATAL, [Spine tag was not found in the OPF file.], OPS/content.opf</message>
+  <message severity="error" subMessage="RSC-005">RSC-005, ERROR, [Error while parsing file 'element "package" incomplete; missing required element "spine"'.], OPS/content.opf (13-11)</message>
+  <message severity="error" subMessage="RSC-011">RSC-011, ERROR, [Found a reference to a resource that is not a spine item.], OPS/toc.xhtml (11-36)</message>
+  <message severity="info" subMessage="ACC-007">ACC-007, HINT, [Content Documents do not use 'epub:type' attributes for semantic inflection.], OPS/page01.xhtml</message>
+  <message severity="info" subMessage="ACC-008">ACC-008, HINT, [Navigation Document has no 'landmarks nav' element.], Missing_Spine_epub3.epub</message>
+</messages>
+…
+```
 
 The output file uses the _jhove_ schema (available at http://hul.harvard.edu/ois/xml/xsd/jhove/jhove.xsd or see the project http://sourceforge.net/projects/jhove/) in order to display the information so that properties of any type can be output.
 
