@@ -11,3 +11,4 @@
   * [[Building EpubCheck|Build]]
   * [[How EpubCheck works|Process]]
     * [[MediaOverlays|MediaOverlays]]
+  * [[Status and Plans|WorkPlan]]
