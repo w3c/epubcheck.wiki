@@ -12,3 +12,4 @@
   * [[How EpubCheck works|Process]]
     * [[MediaOverlays|MediaOverlays]]
   * [[Status and Plans|WorkPlan]]
+    * [[Test Suite Cleanup|TestSuiteCleanup]]
