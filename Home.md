@@ -14,3 +14,6 @@ Welcome to the EpubCheck wiki!
     * [[Translating EpubCheck messages|Translating]]
   * [[Building EpubCheck|Build]]
   * [[How EpubCheck works|Process]]
+    * [[MediaOverlays|MediaOverlays]]
+  * [[Status and Plans|WorkPlan]]
+    * [[Test Suite Cleanup|TestSuiteCleanup]]
