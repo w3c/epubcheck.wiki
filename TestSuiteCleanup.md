@@ -8,6 +8,12 @@ This document describes the stesp required to clean the test suite into so that 
 
 The names of the test cases (test data and Java test methods) currently don't follow any convention. It is diffilcult to lookup, and one never knows where to add a new test. Test names can be for example `testValidateEPUBPLoremMimetype` or `testIssue226` or `testFXL_WithSVGNotInSpine`.
 
+Proposed convention: lowercase desciptive filenames with hyphens. Prefixes for dedicated domains. Examples:
+* svg-not-in-spine describes a file with SVG not in the spine
+* edu-basic describes an EPUB for Education basic test file
+* meta-inf-not-in-OPF describes a file that is missing the metainf file in the OPF
+* mr-collections describes a multiple renditions EPUB with a collection element
+
 We should agree on a well-defined naming convention.
 
 ## Rework the test directory organization
