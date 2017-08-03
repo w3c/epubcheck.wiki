@@ -145,7 +145,7 @@ Reimplement the test based on one of the [minimal EPUB templates](https://github
 
 ### 7. Rename the test
 
-Now that the test data has been reduced and optimized, rename it according to the naming conventions (_TBD: link to naming conventions_) and move it to the relevant directory in the new test suite, following the recommended organization (_TBD: link the the test suite organization structure_).
+Now that the test data has been reduced and optimized, rename it according to the naming conventions ([File Naming](https://docs.google.com/document/d/1v7-aSgdA-6dd-5zOTOqwAJGlh2Aa4hYFX1TcCdDesYo/edit?usp=sharing)) and move it to the relevant directory in the new test suite, following the recommended organization ([site structure](https://docs.google.com/document/d/1v7-aSgdA-6dd-5zOTOqwAJGlh2Aa4hYFX1TcCdDesYo/edit?usp=sharing)).
 
 ### 8. Create a pull request
 
