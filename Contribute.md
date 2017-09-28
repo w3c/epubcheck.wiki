@@ -10,5 +10,6 @@ If you'd like to contribute to the EpubCheck project, you'll probably want to:
 * Clone this [github repository](https://github.com/idpf/epubcheck), start fixing issues, and submit [pull requests](https://help.github.com/articles/using-pull-requests)
   * A good starting point are issues labeled ["reviewed & ready for implementation"](https://github.com/IDPF/epubcheck/issues?q=is%3Aissue+is%3Aopen+label%3A%22reviewed+%26+ready+for+implementation%22) or ["bug"](https://github.com/IDPF/epubcheck/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3A%22bug%22%20) or ["missing"](https://github.com/IDPF/epubcheck/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3A%22missing%22%20).
   * If there are open issues in a current [milestone](https://github.com/IDPF/epubcheck/milestones), go grab them first.
+  * Have a look at the [[WorkPlan]] wiki page to see what our primary focus is at the moment.
   * Add JUnit tests for all your code changes in the appropriate test classes
   * Perform JUnit testing in eclipse or run `mvn clean test` before you commit your changes and make sure, no tests are broken
