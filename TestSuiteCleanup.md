@@ -6,6 +6,8 @@ EpubCheck’s test suite has grown organically, it consists of both packaged and
 
 The [EpubCheck TF of the EPUB 3 CG](https://github.com/w3c/publ-cg/wiki/Testing-and-Validation) decided to start cleaning the test suite so that it is easier to use and maintain.
 
+It's issues like [#798](https://github.com/IDPF/epubcheck/pull/798) which drives the maintainers crazy because they have to change ~140 files in order to change a severity level of a message where there should only be one test for EPUB 2 and maybe another for EPUB 3 but no more...
+
 ## How?
 
 Every contribution helps… so big thanks are in order for those brave enough to roll up their sleeves and join the effort!
