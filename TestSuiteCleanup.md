@@ -12,11 +12,18 @@ It's issues like [#798](https://github.com/IDPF/epubcheck/pull/798) which drives
 
 Every contribution helps… so big thanks are in order for those brave enough to roll up their sleeves and join the effort!
 
+You can find an **example** of a cleanup in the (already merged) [PullRequest #797](https://github.com/IDPF/epubcheck/pull/797)
+
 The followings instruction describe how to pick a test from the old test suite and clean it up to port it to the new test suite:
 
 ### 1. Select a test
 
 _TBD: describe how to distribute the work among the volunteers_
+
+* Choose a testcase which produces several non-contiguous messages and identify the original cause for this test (e.g. an issue).
+  * Study the original cause (e.g. the issue) and then edit the EPUB to remove all unnecessary tests.
+
+* Choosing can also happen by accident where you stumble upon such a case whilst developing (e.g. [#797](https://github.com/IDPF/epubcheck/pull/797))
 
 ### 2. Create a new branch
 
