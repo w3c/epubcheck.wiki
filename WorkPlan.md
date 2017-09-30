@@ -5,7 +5,7 @@
  * Resolve the pending issues in the [4.1.0 milestone](https://github.com/IDPF/epubcheck/milestone/3). This is regular bug fixing work and low hanging fruits, a work in progress from Tobias and Romain.
  * Resolve even more issues which are not (yet) assigned to the 4.1.0 milestone. Pick from the list of open issues labeled ["bug"](https://github.com/IDPF/epubcheck/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3A%22bug%22%20) or ["missing"](https://github.com/IDPF/epubcheck/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3A%22missing%22%20).
 
-## Day to day work / Issue triaging
+## Day-to-day work / Issue triaging
 
 * We always need first responders to new issues who get in touch with the author and try to break down and reproduce the problem
 * In case it's a bug, we need a sample EPUB file containing solely the offending issue. The sample file should be based on our [minimal EPUB test sample](https://github.com/IDPF/epubcheck/tree/master/src/test/resources/minimal-epub) and can be uploaded to the issue as a ZIP file.
