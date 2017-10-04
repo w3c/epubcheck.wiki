@@ -7,7 +7,8 @@
   * [[Error Messages|Errors]]
 * **Development**
   * [[Contributing|Contribute]]
-    * [[Translating|Translating]]
+    * [[Welcome|Welcome-New-Contributor]]
+    * [[Translating EpubCheck|Translating]]
   * [[Building EpubCheck|Build]]
   * [[How EpubCheck works|Process]]
     * [[MediaOverlays|MediaOverlays]]
