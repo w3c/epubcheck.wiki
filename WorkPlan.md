@@ -1,5 +1,9 @@
 # EpubCheck status and work items
 
+You can find meeting minutes for your monthly meeting at [this "Meeting Minutes" wiki page](https://github.com/w3c/publ-cg/wiki/epubcheck-TF-meeting-minutes-and-summaries).
+
+Join the [EPUB 3 Community Group](https://www.w3.org/community/epub3/) at no cost or subscribe to the EpubCheck Mailing List to get notified for meeting dates. Sign up by sending an email with subject "subscribe" to public-epubcheck@w3.org or manage your subscription at [this page](https://lists.w3.org/Archives/Public/public-epubcheck/).
+
 ## 4.1.0 maintenance release
 
  * Resolve the pending issues in the [4.1.0 milestone](https://github.com/IDPF/epubcheck/milestone/3). This is regular bug fixing work and low hanging fruits, a work in progress from Tobias and Romain.
