@@ -8,7 +8,7 @@
 * **Development**
   * [[Contributing|Contribute]]
     * [[Welcome|Welcome-New-Contributor]]
-    * [[Translating EpubCheck|Translating]]
+    * [[Translating]]
   * [[Building EpubCheck|Build]]
   * [[How EpubCheck works|Process]]
     * [[MediaOverlays|MediaOverlays]]
