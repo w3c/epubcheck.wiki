@@ -1,5 +1,6 @@
 * [[Wiki Home|Home]]
 * **Usage**
+  * [[Download]]
   * [[command line|Running]]
   * [[GUI / Apps|GUI]]
   * [[Java library|Library]]
