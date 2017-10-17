@@ -2,7 +2,7 @@
 
 You can find meeting minutes for your monthly meeting at [this "Meeting Minutes" wiki page](https://github.com/w3c/publ-cg/wiki/epubcheck-TF-meeting-minutes-and-summaries).
 
-Join the [EPUB 3 Community Group](https://www.w3.org/community/epub3/) at no cost or subscribe to the EpubCheck Mailing List to get notified for meeting dates. Sign up by sending an email with subject "subscribe" to public-epubcheck@w3.org or manage your subscription at [this page](https://lists.w3.org/Archives/Public/public-epubcheck/).
+Join the [EPUB 3 Community Group](https://www.w3.org/community/epub3/) at no cost and/or subscribe to the additional EpubCheck Mailing List (`public-epubcheck@w3.org`) to get notified for meeting dates. Sign up by sending an email with subject "subscribe" to public-epubcheck-request@w3.org or manage your subscription at [this page](https://lists.w3.org/Archives/Public/public-epubcheck/).
 
 ## 4.1.0 maintenance release
 
