@@ -13,3 +13,9 @@ If you'd like to contribute to the EpubCheck project, you'll probably want to:
   * Have a look at the [[WorkPlan]] wiki page to see what our primary focus is at the moment.
   * Add JUnit tests for all your code changes in the appropriate test classes
   * Perform JUnit testing in eclipse or run `mvn clean test` before you commit your changes and make sure, no tests are broken
+
+## Developer Requirements
+* Java Developer who knows
+ * Maven
+ * Test driven development (Unit tests with JUnit)
+ * EPUB 
