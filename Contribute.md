@@ -15,7 +15,12 @@ If you'd like to contribute to the EpubCheck project, you'll probably want to:
   * Perform JUnit testing in eclipse or run `mvn clean test` before you commit your changes and make sure, no tests are broken
 
 ## Developer Requirements
-* Java Developer who knows
+
+* Java development skills
   * Maven
   * Test driven development (Unit tests with JUnit)
-  * EPUB 
+  * XML processing (mostly SAX)
+* Schemata development skills
+  * RelaxNG
+  * Schematron
+* In any case, very good knowledge of EPUB specifications (or aptitude to read and understand them!) is needed
