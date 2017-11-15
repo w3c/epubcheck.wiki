@@ -16,6 +16,6 @@ If you'd like to contribute to the EpubCheck project, you'll probably want to:
 
 ## Developer Requirements
 * Java Developer who knows
- * Maven
- * Test driven development (Unit tests with JUnit)
- * EPUB 
+  * Maven
+  * Test driven development (Unit tests with JUnit)
+  * EPUB 
