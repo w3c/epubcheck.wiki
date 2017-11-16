@@ -18,5 +18,5 @@ If you have any questions, don't hestitate to contact us directly or via the Mai
 
 Once again, thank you very much for helping to improve the EpubCheck project.
 
-Kind regards,
+Kind regards,  
 The EpubCheck team
