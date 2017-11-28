@@ -47,7 +47,7 @@ Join the [EPUB 3 Community Group](https://www.w3.org/community/epub3/) at no cos
 
 #### Removal / Integration of the Nook contributions
 
-  * Status: Nook people contributed a large chunk of code, back in 2013. In order to reduce the risk of interferring with the main code base, the grouped most of their changes in a single package, and reimplemented another parsing/checking process. They also added a whole new set of testing mechanims which is quite rigid and unmaintainable. A significant number of bugs and maintenance issues that we had in the past years came from this integration.
+  * Status: Nook people contributed a large chunk of code, back in 2013. In order to reduce the risk of interferring with the main code base, the grouped most of their changes in a single package (`com.adobe.epubcheck.ctc`), and reimplemented another parsing/checking process. They also added a whole new set of testing mechanisms which is quite rigid and difficult to maintain. A significant number of bugs and maintenance issues that we had in the past years came from this integration.
   * Required work: remove Nook's package, discard all the tests that are useless to EpubCheck and integrate the other to the core checking process. Remove all the testing that is based on output comparison (for maintainability reasons).
   * Benefit: Have a much more understandable code base, and greatly simplify the execution (EPUB is parsed once, not twice). Improve the maintainability.
   * Downside if not done: Messier code base (hence more difficult to understand for new developers). Risks of bugs.
