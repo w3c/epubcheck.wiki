@@ -45,6 +45,11 @@ Join the [EPUB 3 Community Group](https://www.w3.org/community/epub3/) at no cos
   * Benefit: Make EpubCheck more easy to use and be integrated in other projects. Be more welcoming to adopters. Provide a more stable public API.
   * Downside if not done: Not critical, but the currently API can be difficult to understand and evolve. The lack of documentation doesn't make the project very welcoming.
 
+### Code documentation
+
+  * Status: it's currently difficult to navigate in EpubCheck’s code base for newcomers, and it requires a lot of guesswork.
+  * Required work: write an architectural overview, and add Javadoc at least at the beginning of each Java class to explain its role.
+
 #### Removal / Integration of the Nook contributions
 
   * Status: Nook people contributed a large chunk of code, back in 2013. In order to reduce the risk of interferring with the main code base, the grouped most of their changes in a single package (`com.adobe.epubcheck.ctc`), and reimplemented another parsing/checking process. They also added a whole new set of testing mechanisms which is quite rigid and difficult to maintain. A significant number of bugs and maintenance issues that we had in the past years came from this integration.
