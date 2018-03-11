@@ -14,6 +14,8 @@ Every contribution helps… so big thanks are in order for those brave enough to
 
 You can find an **example** of a cleanup in the (already merged) [PullRequest #797](https://github.com/IDPF/epubcheck/pull/797)
 
+If you have questions regarding specific tests or this process in general, create an issue (like [#824](https://github.com/IDPF/epubcheck/issues/824)).
+
 The followings instruction describe how to pick a test from the old test suite and clean it up to port it to the new test suite:
 
 ### 1. Select a test
