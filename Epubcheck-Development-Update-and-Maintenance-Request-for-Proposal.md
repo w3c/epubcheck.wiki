@@ -54,7 +54,8 @@ Below is a proposed schedule for the RFP process. Note candidate interviews may 
 * Work begins: September 2018   
 
 ## Contact Information
-[W3C Publishing Steering Committee](mailto:public-publishing-sc@w3.org) note well: email posted to this address is visible to the public.
+[W3C Publishing Steering Committee](mailto:public-publishing-sc@w3.org) 
+note well: email posted to this address is visible to the public.
 
 ## Previous work
 Please provide any relevant work samples via URL. 
