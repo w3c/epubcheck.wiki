@@ -28,4 +28,27 @@ Release stages and schedule will be agreed upon in the contract stage.
 ## Project Details
 See [epubcheck Work Plan](https://github.com/IDPF/epubcheck/wiki/WorkPlan) for details. The page is not complete and we welcome responses from those bidding that include recommendations for the future developments not outlined in this RFP or on this Work Plan.
 
-WORK IN PROGRESS - THE REST IS YET TO COME
+## Organization Background
+The World Wide Web Consortium (W3C) is an international community where [Member organizations](https://www.w3.org/Consortium/Member/List), a full-time [staff](https://www.w3.org/People/), and the public work together to develop [Web standards](https://www.w3.org/standards/). Led by Web inventor and Director [Tim Berners-Lee](https://www.w3.org/People/Berners-Lee/) and CEO [Jeffrey Jaffe](https://www.w3.org/People/Jeff/), W3C's mission is to lead the Web to its full potential. Contact W3C for more information.
+
+[Publishing@W3C](https://www.w3.org/publishing/), which includes three groups, is committed to continuing to develop and promote EPUB 3 as the packaged accessible interchange and delivery format for digital publications. The longer-term vision of publishing@W3C is to establish Web-native Web Publications: online/offline, packaged/distributed, browser/app. It works to advance the overall Open Web platform to meet industry needs across segments.
+
+The mission of the [Publishing Working Group](https://www.w3.org/publishing/groups/publ-wg/), one of the three entities of Publishing@W3C, is to enable all Web Publications — with all their specificities and traditions — to become first-class entities on the Web. The WG will provide the necessary technologies on the Open Web Platform to make the combination of traditional publishing and the Web complete in terms of accessibility, usability, portability, distribution, archiving, offline access, and reliable cross-referencing. 
+
+There is also an [EPUB 3 Community Group](https://www.w3.org/community/epub3/) (“EPUB 3 CG”) that provides a forum for ongoing technical development of EPUB 3 and related extension specifications and ancillary deliverables.
+
+The third group, the [Publishing Business Group](https://w3c.github.io/publ-bg/), fosters ongoing participation by members of the publishing industry and overall publishing ecosystem and serves as a conduit for feedback between the publishing ecosystem and W3C.
+
+## Project Budget
+To be determined based on "level of effort" analysis as defined by the project scope.
+
+# B. Provider Instructions
+
+## Schedule for Evaluation
+Below is a proposed schedule for the RFP process. Note candidate interviews may be held earlier if an RFP is submitted earlier.
+| RFP request        |: June 15, 2018  |      
+| ------------------ |:-------------  | 
+| Submission deadline|: July 16, 2018  |
+| Final reviews      |: August 15, 2018 |
+| Selection          |: August 27, 2018 |       |
+| Work begins        |: September 2018   |
