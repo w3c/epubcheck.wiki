@@ -46,9 +46,62 @@ To be determined based on "level of effort" analysis as defined by the project s
 
 ## Schedule for Evaluation
 Below is a proposed schedule for the RFP process. Note candidate interviews may be held earlier if an RFP is submitted earlier.
-| RFP request        |: June 15, 2018  |      
-| ------------------ |:-------------  | 
-| Submission deadline|: July 16, 2018  |
-| Final reviews      |: August 15, 2018 |
-| Selection          |: August 27, 2018 |       |
-| Work begins        |: September 2018   |
+
+* RFP request: June 15, 2018
+* Submission deadline: July 16, 2018
+* Final reviews: August 15, 2018 
+* Selection: August 27, 2018
+* Work begins: September 2018   
+
+## Contact Information
+[W3C Publishing Steering Committee](mailto:public-publishing-sc@w3.org) note well: email posted to this address is visible to the public.
+
+## Previous work
+Please provide any relevant work samples via URL. 
+
+## Notifications
+Companies and individuals will be notified via email and phone for additional information, formal presentations and the outcome of the selection process. Designating a single contact person is highly desirable.
+
+# C. Basis of Award
+Applicants will primarily be evaluated on their ability to provide clear vision forward for an existing tool suite. Evaluation will be completed by the Publishing Steering Committee of the W3C.
+
+* Familiarity with existing tool
+* Ability to work on large-scale automation and testing
+* Ability to document code for others’ use
+* Prior experience with EPUB
+* Cost
+* Training experience and resources
+
+# D. Provider response
+## Company overview
+* Provide contact information for the principal individual(s) to be contacted regarding the information in this RFP.
+* Provide a brief company history, years in business, number of employees and office locations.
+* Describe the company’s custom solutions and how they fit with other company offerings.
+* List top clients and services provided.
+* List any awards or industry recognition.
+* Provide relevant work samples and/or demonstrations.
+
+## Implementation
+* Describe the software and/or tooling that will be employed/necessary in the design, architecture, and implementation of this solution.
+* Describe the skill set required to effectively implement the solution.
+* Define deliverables, review process, and timeline for full solution implementation.
+* Define project management approach.
+
+## Contract and pricing
+* Provide a breakdown of the project costs aligned with the proposed solution.
+* Provide any standard terms of agreement.       
+* Proposed schedule for completion including major milestones
+* Proposed contract terms including period, extensions (and conditions for extensions), and preferred payment method and frequency of payment
+
+## Customer references
+Please provide three references of organizations that have utilized your services. Include the contact name, title, company name, address, phone number and email address for each reference.   
+
+* Contact
+* Title
+* Company
+* Address
+* Phone
+* E-mail
+
+## Additional Information
+Please attach any additional information about your company’s capabilities and proposed solution.
