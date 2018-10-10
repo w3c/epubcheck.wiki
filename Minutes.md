@@ -24,7 +24,7 @@ To help us triage GitHub issues, create "epics" meta-issues (group related issue
 - possibly GitHub [projects](https://github.com/IDPF/epubcheck/projects)
 
 ...but there are also more powerful alternatives:
-- [Huboard]: https://huboard.com (edited)
+- [Huboard](https://huboard.com)
 - [ZenHub](https://www.zenhub.com)
 - [Waffle](https://waffle.io)
 - [Trello](https://trello.com)
