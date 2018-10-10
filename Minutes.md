@@ -1,6 +1,8 @@
 # EpubCheck developers meetings
 
-## 2018-09-08
+* [Oct 8, 2018 – developers meeting](#2018-10-08)
+
+## 2018-10-08
 
 **Participants**: Avneesh, Daniel, Romain.
 
