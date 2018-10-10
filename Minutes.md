@@ -7,14 +7,14 @@
 ### Topic: work plan until December
 
 1. set up infrastructure.
-  - Organize the issues + review the labelling strategy
-  - Move the repository to W3C.
-  - Do we need to rename the Java namespaces (legacy adobe and IDPF names). This can be handled in phase 2 during the code clean up.
-  - Infrastructure work can start Before TPAC 
+    * Organize the issues + review the labelling strategy
+    * Move the repository to W3C.
+    * Do we need to rename the Java namespaces (legacy adobe and IDPF names). This can be handled in phase 2 during the code clean up.
+    * Infrastructure work can start Before TPAC 
 2. Maintenance release for existing fixes (v4.10)
-  - Deadline is November.
+    * Deadline is November.
 3. EPUBCheck updated to EPUB 3.2 - alpha release.
-  - In December or early January.
+    * In December or early January.
 
 ### Topic: development “infrastructure”
 
@@ -32,7 +32,9 @@ To help us triage GitHub issues, create "epics" meta-issues (group related issue
 Romain knows Huboard; Daniel knows ZenHub; We all know Waffle, Trello, GitHub Projects.
 
 **Proposal** (to be discussed further): exclude Trello (too disconnected from GitHub, more suitable for higher-level project management), exclude Waffle (there are slightly better alternatives than this simple GitHub "overlay"), exclude GitHub Projects (limited feature-set), consider Huboard and Zenhub (we need to verify accessibility).
+
 **ACTION ITEM**: Avneesh to check screen reader accessibility of the current [Github Projects](https://github.com/IDPF/epubcheck/projects/2) (Avneesh already uses GitHub issue tracker label-based filtering, etc.)
+
 **ACTION ITEM**: Romain to explore ZenHub and setup a test instance
 
 We discussed the human resources needed to achieve the EPUB 3.2 milestone.
