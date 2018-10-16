@@ -19,3 +19,5 @@ Welcome to the EpubCheck wiki!
     * [[MediaOverlays|MediaOverlays]]
   * [[Status and Plans|WorkPlan]]
     * [[Test Suite Cleanup|TestSuiteCleanup]]
+    * [[Minutes]]
+  * ~~[[RFP|Epubcheck-Development-Update-and-Maintenance-Request-for-Proposal]]~~
