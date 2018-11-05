@@ -1,6 +1,6 @@
 # EpubCheck developers meetings
 
-* [Nov 5, 2018] - developers meeting](#2018-11-05)
+* [Nov 5, 2018 - developers meeting](#2018-11-05)
 * [Oct 8, 2018 – developers meeting](#2018-10-08)
 
 ## 2018-11-05
