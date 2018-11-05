@@ -1,12 +1,78 @@
 # EpubCheck developers meetings
 
+* [Nov 5, 2018] - developers meeting](#2018-11-05)
 * [Oct 8, 2018 – developers meeting](#2018-10-08)
+
+## 2018-11-05
+
+**Pariticipants**: Avneesh, Daniel, Matt, Romain, Tom.
+
+### Core team internal communication
+
+We discussed how we wanted to organize the communication within the core development team:
+- weekly text chats using DAISY's `#epubcheck` Slack channel
+- ad-hoc audio calls when needed
+- Slack is used mostly for transient communication
+- Resolutions and important information should be summarized in the [[meeting minutes|Minutes]] on the wiki
+
+We also discussed Slack best practices:
+- we'll use a unique `#epucheck` channel as long as it works
+- we may add additional feature-specific Slack channels if discussions become difficult to manage in a single channel
+- we won't use Slack's threading functionality, which is deemed more confusing than useful
+- significant message editing is discouraged, or should be explicitly mentioned in the main discussion thread
+- we'll use explicit '+1' messages rather than thumbs-up emoji reactions to upvoting important decisions (for accessibility reasons)
+
+### Issue tracker and project management
+
+We discussed the issue labelling and potential use of a column-based issue management tool (Waffle, Zenhub, GitHub projects).
+Zenhub might be too complex for our use; GitHub projects isn't accessible. For accessibility, we want all the information to be available from the standard issue tracker and labels.
+Waffle could be a good option, as it is a pure visualization of GitHub's existing dataset.
+
+Resolution:
+- apply the labels proposed in [#862](https://github.com/w3c/epubcheck/issues/862) (pending comments from Daniel)
+- stick to issues/labels/milestones as the primary source of information
+- experiment with Waffle as an optional layer for visual issue management
+
+### 4.1.0 release
+
+Maintenance release, no big new features.
+The task is basically to wrap-up the work done by previous maintainers (and contributors).
+No plans to kill features like EDUPUB (yet).
+We should check that no "invalid" EPUB 3.1 validation is introduced.
+
+Romain will handle 4.1.0, getting help from Daniel or Tom only if needed.
+The deadline is 3d week of November.
+
+This task should not delay the work on EPUB 3.2.
+
+A quick developers guide should be written on how to manage branches for working on multiple versions/features in parallel.
+
+### Status udpate and onboarding experience from Daniel & Tom
+
+Status: exploring the source code, existing pull requests, EPUB 3.2 specs.
+Still quite low on the learning curve.
+Discussion will continue on Slack; Romain will answer questions and/or setup audio calls when requested.
+
+Tom looked at [issue #859](https://github.com/w3c/epubcheck/issues/859) and the warnings appear to be raised at instantiation (and not for each test run). To be investigated.
+
+### Preparing and starting the work on EPUB 3.2
+
+The first step is to identify the list of stuff that changed (compared to EPUB 3.0.1) and need to be implemented.
+Matt will handle this task, with assistance from Daniel and Tom.
+Initial work will be done based on an [Google Doc draft](https://docs.google.com/document/d/1kgoxSEhF_iTyixj6XaZIc0cgruBNNQknaif4fyXqKto/edit) created by Matt during the 3.1 work.
+
+The basic workflow will be:
+- identify a change requiring to be  implemented in epubcheck
+- create a new issue
+- someone else reviews and sets the label `accepted`
+- someone voluntarily takes the issue, or we assign someone  during our weekly chat
+- this person thinks about the issue, possibly discusses it, and then sets the `waiting for review` or `ready for implem` labels
 
 ## 2018-10-08
 
 **Participants**: Avneesh, Daniel, Romain.
 
-### Topic: work plan until December
+### Work plan until December
 
 1. set up infrastructure.
     * Organize the issues + review the labelling strategy
@@ -18,7 +84,7 @@
 3. EPUBCheck updated to EPUB 3.2 - alpha release.
     * In December or early January.
 
-### Topic: development “infrastructure”
+### Development “infrastructure”
 
 To help us triage GitHub issues, create "epics" meta-issues (group related issues, identify dependencies / development critical path, manage separate Pull Requests, etc.), and ultimately assign tasks / action items within a timeline, using:
 - GitHub [milestones](https://github.com/IDPF/epubcheck/milestones)
@@ -42,7 +108,7 @@ Romain knows Huboard; Daniel knows ZenHub; We all know Waffle, Trello, GitHub Pr
 We discussed the human resources needed to achieve the EPUB 3.2 milestone.
 **ACTION ITEM**: Romain should get in touch with the team and kick-off the development.
  
-### Topic: communication
+### Communication
 
 Communication channels for development team:
 - the development team can use the #epubcheck Slack channel (in the _daisy-dev_ orgnization)
