@@ -1,7 +1,30 @@
 # EpubCheck developers meetings
 
+* [Nov 12, 2018 - developers meeting](#2018-11-12)
 * [Nov 5, 2018 - developers meeting](#2018-11-05)
 * [Oct 8, 2018 – developers meeting](#2018-10-08)
+
+## 2018-11-12
+
+**Pariticipants**: Daniel, Matt, Romain, Tom.
+
+### Status of v4.1.0
+
+Romain started to review issues and PRs. A deeper look at [#859](https://github.com/w3c/epubcheck/issues/859) indicates it's due to the schematron XSLT built in Jing. We have to take action since it's not only a development-time warning but will be rendered to users. Several solutions can be further explored; a mininmal repro project will be pushed to GitHub to file an issue with Jing.
+
+### EPUB 3.2 implementation
+
+Matt finalized the list of issues on the intermediary Google doc; all the required changes are now [filed in the tracker with the `spec: EPUB 3.2` label](https://github.com/w3c/epubcheck/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3A%22spec%3A+EPUB+3.2%22+).
+
+Old issues labelled as `3.1` have been moved to the `spec: EPUB 3.2` label; Matt will clean up the issues that are no longer relevant.
+
+Tom and Daniel will review these issues, and can start taking on some of them.
+
+### Project maintenance
+
+Romain started renaming the [Github issue labels](https://github.com/w3c/epubcheck/labels), following the suggestions in [#862](https://github.com/w3c/epubcheck/issues/862). Missing labels will now be added.
+
+The branching guide hasn't been written yet, but we don't need a common `3.2` branch. New features and bug fixes can be developed in their own branch, that will later be merge to the `master` branch. We are suggesting to use a lightweight naming convention for branches: `$type/###` where (`$type`) indicates the type of work (e.g. `feature`, `fix`, `chore`, `docs`) and `###` is either a short nickname or an issue number reference. The idead is to keep it simple, while making the branch name quickly understandable.
 
 ## 2018-11-05
 
