@@ -1,6 +1,6 @@
-# Translating EpubCheck
+# Translating EPUBCheck
 
-EpubCheck 4.0 now comes with *i18n* support. Feel free to translate the Java messsage property files to your language and then open a Pull Request or Issue here.
+EPUBCheck 4.0 added *i18n* support. Feel free to translate the Java message property files to your language and then open a Pull Request or Issue in this repo.
 
 **Current translations and its (initial) maintainers:**
 
@@ -17,44 +17,58 @@ EpubCheck 4.0 now comes with *i18n* support. Feel free to translate the Java mes
   * *Vincent Gros ([@vincent-gros](https://www.github.com/vincent-gros))*
 * `it` - Italian
   * *Alberto Pettarin ([@pettarin](https://www.github.com/pettarin))*
+* `nl` - Dutch
+  * *Merijn de Haen*
+* `ko_KR` - Korean
 
 
 ## Report typos and fixes
 
-If you think the EpubCheck messages in your language need some improvement, please open a new [Issue](https://github.com/idpf/epubcheck/issues/new) on GitHub and/or contact the localization maintainer (see list above).
+If you think the EPUBCheck messages in your language need some improvement, please open a new [Issue](https://github.com/w3c/epubcheck/issues/new) on GitHub and contact the localization maintainer (see list above).
 
 
 ## Contribute new languages
 
-### via Transifex *(prefered way)* 
+### via Transifex *(preferred way)* 
 
-We use [Transifex](https://www.transifex.com) as *translation management system* (see original [PullRequest #479](https://github.com/IDPF/epubcheck/pull/479) for details) and we encourage you to join Transifex if you'd like to contribute a new language.
+We use [Transifex](https://www.transifex.com) as *translation management system* (see original [PullRequest #479](https://github.com/w3c/epubcheck/pull/479) for details) and we encourage you to join Transifex if you'd like to contribute a new language.
 
-To do so, or to improve an existing one, please join Transifex and the [epubcheck project on Transifex](https://www.transifex.com/idpf/epubcheck/), request a new language and start translating the messages in their web app.
+To do so, or to improve an existing one, please join Transifex and the [EPUBCheck project on Transifex](https://www.transifex.com/idpf/epubcheck/), request a new language and start translating the messages in the Transifex web app.
 
 #### Testing
 
-To test your changes in a development environment you need to set up the epubcheck Java repository (plus install Apache Maven, see [[Build]] for details) and [install](http://docs.transifex.com/client/setup/) the [Transifex commandline client](http://docs.transifex.com/developer/client/).
+To test your changes in a development environment you need to set up the EPUBCheck Java repository (plus install Apache Maven, see [[Build]] for details) and [install](https://docs.transifex.com/client/installing-the-client) the [Transifex commandline client](https://docs.transifex.com/client/introduction/).
 
-Since the transifex file format and the commandline client have some issues (see 'TODOs' in [#479](https://github.com/IDPF/epubcheck/pull/479)) we have [separate Bash script](https://github.com/IDPF/epubcheck/pull/479#issuecomment-146994023) which wraps the Transifec Commandline Client and normalizes the message properties files on transifex pull.
+Since the transifex file format and the commandline client have some issues (see 'TODOs' in [#479](https://github.com/w3c/epubcheck/pull/479)) we have [a separate Bash script](https://github.com/w3c/epubcheck/pull/479#issuecomment-146994023) which wraps the Transifex Commandline Client and normalizes the message properties files upon a transifex pull.
 
-To run this script you need to have a Transifex account and install the Transifex Commandline Client!
+To run this script you need to install the Transifex Commandline Client and have a Transifex account.
 
-You need to run this script from the repository's root directory!
+Next you need to set up your [Transifex API key](https://www.transifex.com/user/settings/api/) in `~/.transifexrc`:
+
+```
+[https://www.transifex.com]
+api_hostname=https://api.transifex.com
+hostname=https://www.transifex.com
+password=FILL_IN_YOUR_API_KEY_HERE
+username=api
+```
+
+Then you need to run the wrapper script from EPUBCheck repo root directory!
 e.g. `./src/build/transifex-pull.sh --all`
 
 ```
-usage: transifex-pull.sh [--all | <2-digit-country-code>]
+usage: transifex-pull.sh [--all | <locale>]
 examples:
   transifex-pull.sh --all
   transifex-pull.sh de
+  transifex-pull.sh ko_KR
 ```
 
-*Note for Windows users: You need a Bash Console like Cygwin, GitBash, etc. installed in order to run the epubcheck transifex client!*
+*Note for Windows users: You need a Bash Console like Cygwin, GitBash, etc. installed in order to run the EPUBCheck transifex client!*
 
 #### Pull Request
 
-When you're finished with translation, please open a new [Issue(!)](https://github.com/IDPF/epubcheck/issues/new) on GitHub and assign `@tofi86`.
+When you're finished with translation, please open a new [Issue(!)](https://github.com/w3c/epubcheck/issues/new) on GitHub and assign `@tofi86`.
 
 `@tofi86` also coordinates the Transifex localization project and can answer your questions about it.
 
@@ -62,18 +76,18 @@ When you're finished with translation, please open a new [Issue(!)](https://gith
 ### Alternative: manual translation
 
 If you don't want to join Transifex you can manually translate EpubCheck messages. Simply duplicate the original (english) message files (`MessageBundle.properties` or `messages.properties`) located in
-* [src/main/resources/com/adobe/epubcheck/messages/](https://github.com/IDPF/epubcheck/tree/master/src/main/resources/com/adobe/epubcheck/messages/)
-* [src/main/resources/com/adobe/epubcheck/util](https://github.com/IDPF/epubcheck/tree/master/src/main/resources/com/adobe/epubcheck/util)
-* [src/main/resources/com/thaiopensource/datatype/xsd/resources](https://github.com/IDPF/epubcheck/tree/master/src/main/resources/com/thaiopensource/datatype/xsd/resources)
-* [src/main/resources/com/thaiopensource/relaxng/pattern/resources](https://github.com/IDPF/epubcheck/tree/master/src/main/resources/com/thaiopensource/relaxng/pattern/resources)
-* [src/main/resources/com/thaiopensource/validate/schematron/resources](https://github.com/IDPF/epubcheck/tree/master/src/main/resources/com/thaiopensource/validate/schematron/resources)
-* [src/main/resources/org/idpf/epubcheck/util/css](https://github.com/IDPF/epubcheck/tree/master/src/main/resources/org/idpf/epubcheck/util/css)
+* [src/main/resources/com/adobe/epubcheck/messages/](https://github.com/w3c/epubcheck/tree/master/src/main/resources/com/adobe/epubcheck/messages/)
+* [src/main/resources/com/adobe/epubcheck/util](https://github.com/w3c/epubcheck/tree/master/src/main/resources/com/adobe/epubcheck/util)
+* [src/main/resources/com/thaiopensource/datatype/xsd/resources](https://github.com/w3c/epubcheck/tree/master/src/main/resources/com/thaiopensource/datatype/xsd/resources)
+* [src/main/resources/com/thaiopensource/relaxng/pattern/resources](https://github.com/w3c/epubcheck/tree/master/src/main/resources/com/thaiopensource/relaxng/pattern/resources)
+* [src/main/resources/com/thaiopensource/validate/schematron/resources](https://github.com/w3c/epubcheck/tree/master/src/main/resources/com/thaiopensource/validate/schematron/resources)
+* [src/main/resources/org/idpf/epubcheck/util/css](https://github.com/w3c/epubcheck/tree/master/src/main/resources/org/idpf/epubcheck/util/css)
 
 to `MessageBundle_XX.properties` or `messages_XX.properties` in its respective folder and start translating.
 
 #### Testing
 
-When testing your translation on a system whose locale doesn't match the translation locale (e.g. translating *pt_BR* on a *en_US* system), try adding `-Duser.language=xx -Duser.country=XX` to your `java` or `mvn` commandline call – e.g. `java -Duser.language=pt -Duser.country=BR -jar epubcheck.jar test.epub` for trying to test your new 'brasilian portuguese' translation.
+When testing your translation on a system whose locale doesn't match the translation locale (e.g. translating *pt_BR* on a *en_US* system) add the `--locale xx_YY` argument added with EPUBCheck 4.1.0  to your `java` or `mvn` commandline call – e.g. `java -jar epubcheck.jar --locale pt_BR test.epub` to test your new 'brasilian portuguese' translation.
 
 #### Pull Request
 
