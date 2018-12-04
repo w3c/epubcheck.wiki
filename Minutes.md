@@ -1,12 +1,149 @@
 # EpubCheck developers meetings
 
-* [Nov 12, 2018 - developers meeting](#2018-11-12)
-* [Nov 5, 2018 - developers meeting](#2018-11-05)
-* [Oct 8, 2018 – developers meeting](#2018-10-08)
+* [Dec 3, 2018](#2018-12-03)
+* [Nov 26, 2018](#2018-11-26)
+* [Nov 19, 2018](#2018-11-19)
+* [Nov 12, 2018](#2018-11-12)
+* [Nov 5, 2018](#2018-11-05)
+* [Oct 8, 2018](#2018-10-08)
+
+## 2018-12-03
+
+**Participants**: Avneesh, Matt, Romain, Tom.
+
+### Validation of 3.0.1 vs 3.2
+
+This was discussed in the EPUB CG, and [the issue is still under vote](https://github.com/w3c/publ-cg/issues/68#issuecomment-443454317).
+It's likely that EPUBCheck will be asked to treat all 3.2 as the default version and just ignore 3.0.1.
+Votes are open until  Thursday December 6th at 1700 UTC.
+
+This may lead to a discussion about errors vs. warnings vs. info.
+This would be treated as a new issue, it’s independant to the 3.0.1 vs. 3.2 issue.
+
+We can start integrating new 3.2 checks in the code base with no differentiation; and we'll follow whatever recommendation the CG makes on errors vs warnings.
+
+### Status updates
+
+We got a couple PR after v4.1.0.
+One is about a build step; the other is about completing missing translations.
+Once the translations are complete, we can release them as v4.1.1.
+This won't impact our release schedule for the 3.2 implementation; it's a patch release on v4.1.0.
+
+Some more digging in the CSS handling: only certain attributes like font-family, size and a few specifics are being checked, the attributes like the ones mentioned [#901](https://github.com/w3c/epubcheck/issues/901) are ignored.
+
+The CSS profile in EPUB 3.2 has a few slightly non-backward-compatible changes;
+we should follow the lead of the CG in what to validate.
+- currently, we do validate some CSS, but only partially
+- we do not cover all EPUB CSS rules
+- should we handle anything specifically outlined in the spec? (at least at a warning level?)
+
+For now we should maintain the _status quo_ regarding what EPUBCheck does and doesn’t validate.
+We'll need to update the existing checks that are changed in 3.2;
+but general CSS validation is out of scope.
+
+CSS validations could be triggered with an on/off switch, which people could either enable or disable.
+We’ll look at the implementation feasibility.
+One issue is deciding on the default behavior: validate or not? 
+We can ask the CG to vote.
+
+
+### Prioritization of issues
+
+EPUB 3.2 support is due in Q1 2019.
+We will start releasing test versions earlier (first alpha in December?).
+
+The most important/significant issues to tackle include:
+- HTML and SVG upgrades ([#892](https://github.com/w3c/epubcheck/issues/892) and [#893](https://github.com/w3c/epubcheck/issues/893)). Until we integrate with the Nu HTML Checker, we need to upgrade the schemas (see also [#779](https://github.com/w3c/epubcheck/issues/779)).
+- remote fonts
+- core media types
+- resources in the container without fallbacks
+
+What about deprecation warnings? This could be added early on. Probably not the biggest prio, more a mid-tier change.
+
+We'll setup 3 milestones: beta-1 (Dec?) / beta-2 (Jan?) / beta-3 (Feb?) and start sorting issues in these 3 buckets.
+Then we can review/reorganize these at will.
+RC testing can be done in March.
+
+The version supporting EPUB 3.2 will be called v4.2.0, since the API and internal code won't change much.
+
+## 2018-11-26
+
+**Participants**: Daniel, Matt, Romain, Tom.
+
+### Status of v4.1.0
+
+[EPUBCheck v4.1.0](https://github.com/w3c/epubcheck/releases/tag/v4.1.0) was released today!
+See also the [W3C announcement blog post](https://www.w3.org/blog/2018/11/epubcheck-intermediate-4-1-release/).
+The changelog should be pretty thorough, it's based on the commit log.
+
+One of the biggest refactoring is the one introducing localized reports:
+previously EPUBCheck's locale was the JVM's default, now it can be configured
+so some objects in EPUBCheck are now Locale-aware, including most of the reports, the CSSParser, etc.
+The Locale is also available from the `ValidationContext` class but this all should be mostly transparent, it's not a breaking change
+
+Sources compatibility has been upgraded to Java 7 at minimum; and various libraries have been updated.
+
+### Status of EPUB 3.2
+
+Need to look more into [#901](https://github.com/w3c/epubcheck/issues/901) to make sure there is nothing to be done in EPUBCheck.
+
+Housekeeping question: if we don't find anything that can be done, how should we tag/track that issue?
+- explain the reasons in an issue comment
+- assign a reviewer (Matt, Romain, or both)
+- set the status label to `status: waiting for review`
+- when the reviewer agrees, close the issue as `type: wontfix`
+- OR if the issue is to be postponed to a later release, then set the status label back to `status:accepted` and update whatever milestone it's scheduled for
+
+### Maintenance
+
+The Maven group ID is still `org.idpf`, maybe we should update that to `org.w3c`, let’s raise the issue to the steering committee
+
+The latest translations were not pulled from the translation service (Transifex). 
+Only one new string was impacted, and it only had one new translation (in German); but the release process should be made less error prone:
+  - document a release checklist in the wiki
+  - try to better integrate with Transifex and automatically pull new translations (tracked in [#913](https://github.com/w3c/epubcheck/issues/913)). Maybe with web hooks (setup an address with Transifex and then Post a message to it to fire off their process).
+
+A `CHANGELOG.md` file has been created.
+Ideally the change log would be generated automatically from the issue tracker or commit log (à la ["conventional changelog"](https://github.com/conventional-changelog/conventional-changelog)).
+We will explore how this can be done from a Maven build, that would reduce the release work.
+
+We'd like to configure an auto formatter, to reduce the whitespace-only diffs.
+If possible that would be integrated in the Maven build process.
+
+
+## 2018-11-19
+
+**Participants**: Avneesh, Daniel, Matt, Romain, Tom.
+
+### Status of v4.1.0
+
+Nothing really new to report, PRs will be closed soon.
+
+Typically we should try to have all the PRs reviewed by a peer before merging.
+Merging PRs _without_ peer review is acceptable if the change it quite straightforward; we do not always need _systematic_ peer-review.
+The automated CI build is usually enough for QA on simple changes.
+"trusted" maintainers may auto-review when they're confident enough, given the lack of reviewers availability.
+
+### Status of EPUB 3.2
+
+Tom started to look into [#901](https://github.com/w3c/epubcheck/issues/901) (`-epub-text-orientation`).
+Should these new rules be setup in a new set of schematron files, and if so how much do we duplicate vs. referencing the existing files?
+Sounds like a breaking change in EPUB 3.2.
+It's currently not checked by EPUBCheck.
+
+The bigger question is whether we want to keep a "3.0.1 forced mode" or if we just make 3.2 as the default and not allow checking 3.0.1 anymore.
+This question will be raised to the CG and BG.
+
+We should also find out if proper CSS validation is even wanted.
+It could lead to a lot of errors/warnings if it gets implemented.
+It would take time to develop.
+
+For the first 3.2-compatible release, we may not need to validate aspects that EPUBCheck didn't validate before.
+For example for [#901](https://github.com/w3c/epubcheck/issues/901), that means we may simply have nothing to act on.
 
 ## 2018-11-12
 
-**Pariticipants**: Daniel, Matt, Romain, Tom.
+**Participants**: Daniel, Matt, Romain, Tom.
 
 ### Status of v4.1.0
 
@@ -28,7 +165,7 @@ The branching guide hasn't been written yet, but we don't need a common `3.2` br
 
 ## 2018-11-05
 
-**Pariticipants**: Avneesh, Daniel, Matt, Romain, Tom.
+**Participants**: Avneesh, Daniel, Matt, Romain, Tom.
 
 ### Core team internal communication
 
