@@ -2,7 +2,7 @@ epubcheck is a commandline tool and doesn't have a GUI _(graphical user interfac
 
 ## Third-party apps
 
-There are a bunch of third-party apps which offer a graphical user interface (_GUI_) for EpubCheck.
+There are a bunch of third-party apps which offer a graphical user interface (_GUI_) for EPUBCheck.
 
 * [pagina EPUB-Checker](http://www.pagina-online.de/produkte/epub-checker/) for Windows / Mac / Linux
 * [ePub Checker](https://itunes.apple.com/us/app/epub-checker/id453480324) for Mac _(Mac App Store only)_

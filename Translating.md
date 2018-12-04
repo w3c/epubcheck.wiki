@@ -75,7 +75,7 @@ When you're finished with translation, please open a new [Issue(!)](https://gith
 
 ### Alternative: manual translation
 
-If you don't want to join Transifex you can manually translate EpubCheck messages. Simply duplicate the original (english) message files (`MessageBundle.properties` or `messages.properties`) located in
+If you don't want to join Transifex you can manually translate EPUBCheck messages. Simply duplicate the original (english) message files (`MessageBundle.properties` or `messages.properties`) located in
 * [src/main/resources/com/adobe/epubcheck/messages/](https://github.com/w3c/epubcheck/tree/master/src/main/resources/com/adobe/epubcheck/messages/)
 * [src/main/resources/com/adobe/epubcheck/util](https://github.com/w3c/epubcheck/tree/master/src/main/resources/com/adobe/epubcheck/util)
 * [src/main/resources/com/thaiopensource/datatype/xsd/resources](https://github.com/w3c/epubcheck/tree/master/src/main/resources/com/thaiopensource/datatype/xsd/resources)

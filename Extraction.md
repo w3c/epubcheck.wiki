@@ -1,6 +1,6 @@
 # Extraction of information 
 
-Since version `3.0` of EpubCheck, it's now possible to extract some information while parsing and checking an EPUB file.
+Since version `3.0` of EPUBCheck, it's now possible to extract some information while parsing and checking an EPUB file.
 This extraction is available in two flavors depending whether you only want to use the command line or if you are ready to customize your own `Report` implementation in Java.
 
 ## XML output 
@@ -37,4 +37,4 @@ In particular, the `info(String resource, FeatureEnum feature, String value)` me
 As a starting point, you can use the `com.adobe.epubcheck.util.XmlReportImpl` class or the `com.adobe.epubcheck.util.ValidationReport` test class.
 You might also want to take a look in the default Report implementation in `com.adobe.epubcheck.util.DefaultReportImpl`
 
-Once your new report class is implemented, you should call it by [using EpubCheck as a Java library](Library).
+Once your new report class is implemented, you should call it by [using EPUBCheck as a Java library](Library).

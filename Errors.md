@@ -1,6 +1,6 @@
-A lot of error messages that EpubChecker generates come from the schema validation library, so they can be somewhat hard to understand. Below is a quick guide. Every error message is preceded by the resource name and the line number where an error occured.
+A lot of error messages that EPUBChecker generates come from the schema validation library, so they can be somewhat hard to understand. Below is a quick guide. Every error message is preceded by the resource name and the line number where an error occured.
 
-**WARNING**: These error messages apply to EpubCheck version 1.1 and below only. New error messages are provided in EpubCheck 1.2. This page should be updated to include EpubCheck 1.2 error descriptions, though those errors are much more clear.
+**WARNING**: These error messages apply to EPUBCheck version 1.1 and below only. New error messages are provided in EPUBCheck 1.2. This page should be updated to include EPUBCheck 1.2 error descriptions, though those errors are much more clear.
 
  * ` required attributes missing`  
 Some elements have attributes that must be provided. For instance XHTML img element must have src and alt attributes.
@@ -34,4 +34,4 @@ Sometimes a document does not use that attribute explicitly, yet this problem is
  * ` assertion failed: different playOrder values ... that refer to same target`  
  duplicate items in the TOC that point to the same piece of content, but have different `playOrder` assigned to them
  * ` org.xml.sax.SAXParseException: no implementation available for schema language with namespace URI "http://www.ascc.net/xml/schematron"`  
- EpubCheck is quite strict about where its lib/ directory resides. In most configurations, `lib/saxon.jar` **must** be in the same directory as the EpubCheck jar file.
+ EPUBCheck is quite strict about where its lib/ directory resides. In most configurations, `lib/saxon.jar` **must** be in the same directory as the EPUBCheck jar file.

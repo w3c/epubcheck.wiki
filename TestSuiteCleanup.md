@@ -1,10 +1,10 @@
-# EpubCheck Test Suite Cleanup
+# EPUBCheck Test Suite Cleanup
 
 ## Why?
 
-EpubCheck’s test suite has grown organically, it consists of both packaged and unpackaged EPUB content, with no naming convention, and barely organized.
+EPUBCheck’s test suite has grown organically, it consists of both packaged and unpackaged EPUB content, with no naming convention, and barely organized.
 
-The [EpubCheck TF of the EPUB 3 CG](https://github.com/w3c/publ-cg/wiki/Testing-and-Validation) decided to start cleaning the test suite so that it is easier to use and maintain.
+The [EPUBCheck TF of the EPUB 3 CG](https://github.com/w3c/publ-cg/wiki/Testing-and-Validation) decided to start cleaning the test suite so that it is easier to use and maintain.
 
 It's issues like [#798](https://github.com/IDPF/epubcheck/pull/798) which drives the maintainers crazy because they have to change ~140 files in order to change a severity level of a message where there should only be one test for EPUB 2 and maybe another for EPUB 3 but no more...
 
@@ -50,11 +50,11 @@ In order to port the old test to the new test suite, you should first have a goo
 
 #### Trying to run the test
 
-If the test in question is an "error or warning" test (i.e. a test that asserts that EpubCheck correctly reports errors or warnings), it can be informative to run it and look at the test log.
+If the test in question is an "error or warning" test (i.e. a test that asserts that EPUBCheck correctly reports errors or warnings), it can be informative to run it and look at the test log.
 
 You can inspect the execution log from different places:
 
-The easiest is simply to directly __run EpubCheck with the test data as input__.
+The easiest is simply to directly __run EPUBCheck with the test data as input__.
 
 For instance:
 
@@ -110,7 +110,7 @@ Results :
 Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 ```
 
-This is not very informative however (at least when the test passes), so most of EpubCheck’s test runner methods can be used with a boolean as their last argument to indicate that they be run in verbose mode (i.e. output the execution log).
+This is not very informative however (at least when the test passes), so most of EPUBCheck’s test runner methods can be used with a boolean as their last argument to indicate that they be run in verbose mode (i.e. output the execution log).
 
 In the preceding example, you’d enable the verbose mode by replacing line 241 with:
 
@@ -118,7 +118,7 @@ In the preceding example, you’d enable the verbose mode by replacing line 241 
     testValidateDocument("invalid/issue236.epub", true);
 ```
 
-and re-running the test would now print EpubCheck’s output:
+and re-running the test would now print EPUBCheck’s output:
 
 ```
 -------------------------------------------------------
@@ -152,7 +152,7 @@ Now that you have identified the test cases covered by the test data, look up th
 
 ### 6. Minimize the test data
 
-Reimplement the test based on one of the [minimal EPUB templates](https://github.com/IDPF/epubcheck/tree/master/src/test/resources/minimal-epub). The new refactored test data should only add the bare mininum to these templates, in order to reduce the risk of having to change the test data in the future, due to regression bugs or update of EpubCheck’s logic.
+Reimplement the test based on one of the [minimal EPUB templates](https://github.com/IDPF/epubcheck/tree/master/src/test/resources/minimal-epub). The new refactored test data should only add the bare mininum to these templates, in order to reduce the risk of having to change the test data in the future, due to regression bugs or update of EPUBCheck’s logic.
 
 ### 7. Rename the test
 

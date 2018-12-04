@@ -1,4 +1,4 @@
-EpubCheck is a command line tool, all detected errors are simply printed to `stderr` output stream.
+EPUBCheck is a command line tool, all detected errors are simply printed to `stderr` output stream.
 
 There's no native GUI – however, there are some thirdparty apps offering a GUI. See the [[GUI wiki page|GUI]] for further details.
 
@@ -7,10 +7,10 @@ There's no native GUI – however, there are some thirdparty apps offering a GUI
 To run the tool you need Java *(1.6 or above, 1.7+ recommended)*. Any Operating System should do.
 
 **Note on Java:**
-> You need at least JRE or JDK 1.6 to run EpubCheck on the commandline. However, starting with EpubCheck 4.0 we *recommend* Java 1.7 or 1.8 to be able to run advanced image checks (Java 1.6 doesn't support those).
+> You need at least JRE or JDK 1.6 to run EPUBCheck on the commandline. However, starting with EPUBCheck 4.0 we *recommend* Java 1.7 or 1.8 to be able to run advanced image checks (Java 1.6 doesn't support those).
 
 **Note on Java on Mac OS X:**
-> Due to the change in ownership of the Apple Java version from Apple to Oracle, Java 1.6 (Apple) and Java 1.7+ (Oracle) are kind of incompatible to each other. To run EpubCheck with advanced image checks in a Mac OS X Terminal, the [Oracle JDK 1.7, 1.8, 9 or 10](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or [Open JDK 11+](https://jdk.java.net/11/) is required!
+> Due to the change in ownership of the Apple Java version from Apple to Oracle, Java 1.6 (Apple) and Java 1.7+ (Oracle) are kind of incompatible to each other. To run EPUBCheck with advanced image checks in a Mac OS X Terminal, the [Oracle JDK 1.7, 1.8, 9 or 10](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or [Open JDK 11+](https://jdk.java.net/11/) is required!
 
 ## Running from the command line
 
@@ -21,7 +21,7 @@ Print the commandline help with the `--help` argument:
 ```
 $ java -jar epubcheck.jar --help
 
-EpubCheck v4.0.2
+EPUBCheck v4.0.2
 
 When running this tool, the first argument should be the name (with the path)
 of the file to check.

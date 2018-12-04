@@ -1,10 +1,10 @@
 # How to Contribute
 
-There are lots of opportunities for people to contribute to the EpubCheck project. There are bug fixes to be addressed, documentation to be written, test cases to be reviewed and releases to be tested.
+There are lots of opportunities for people to contribute to the EPUBCheck project. There are bug fixes to be addressed, documentation to be written, test cases to be reviewed and releases to be tested.
 
-If you'd like to contribute to the EpubCheck project, you'll probably want to:
+If you'd like to contribute to the EPUBCheck project, you'll probably want to:
 
-* Join the [W3C EPUB3 Community Group](https://www.w3.org/community/epub3/) and/or the [EpubCheck TaskForce](https://github.com/w3c/publ-cg/wiki#testing-and-validation)
+* Join the [W3C EPUB3 Community Group](https://www.w3.org/community/epub3/) and/or the [EPUBCheck TaskForce](https://github.com/w3c/publ-cg/wiki#testing-and-validation)
 * Report problems and bugs to the [issue tracker](https://github.com/idpf/epubcheck/issues/new) and submit test cases that expose these problems, either as full `.epub` archives, or as single files.
   * You get bonus points if you use our [minimal epub template](https://github.com/IDPF/epubcheck/tree/master/src/test/resources/minimal-epub) to create a minimal testcase for your issue
 * Clone this [github repository](https://github.com/idpf/epubcheck), start fixing issues, and submit [pull requests](https://help.github.com/articles/using-pull-requests)

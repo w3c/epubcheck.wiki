@@ -1,16 +1,16 @@
 ## Introduction
 
-The EpubCheck tool is an application that can be run as a command line and that provides for validation of EPUB documents.  
+The EPUBCheck tool is an application that can be run as a command line and that provides for validation of EPUB documents.  
 
-## How EpubCheck Processes an EPUB Document
+## How EPUBCheck Processes an EPUB Document
 
-When the EpubCheck tool is used to validate a document it does so by using a set of *Checkers* each of which examines a particular portion of the EPUB file. As the tool examines the file, it will use an `OCFChecker` to validate the OCF structure, an `OPFChecker` to validate the OPF file, and so on. 
+When the EPUBCheck tool is used to validate a document it does so by using a set of *Checkers* each of which examines a particular portion of the EPUB file. As the tool examines the file, it will use an `OCFChecker` to validate the OCF structure, an `OPFChecker` to validate the OPF file, and so on. 
 
 In the following sections we'll examine what each of the checkers does. The purpose of this document is to outline what the tool does, not necessarily how it does it, so much of the details of *how* the checkers work will be glossed over.
 
 ### Examining the File
 
-The first thing validated is the ZIP file. The EpubCheck tool ensures that the ZIP file has a "ZIP header" or section at the begining of the file. It also checks that the "mimetype" file is at the proper location and has the appropriate content. Technically it does this by reading from byte 30 in the file looking for "mimetype" and then from byte 38 in the file looking for `application/epub+ZIP`.
+The first thing validated is the ZIP file. The EPUBCheck tool ensures that the ZIP file has a "ZIP header" or section at the begining of the file. It also checks that the "mimetype" file is at the proper location and has the appropriate content. Technically it does this by reading from byte 30 in the file looking for "mimetype" and then from byte 38 in the file looking for `application/epub+ZIP`.
 
 After these checks the ZIP file is loaded as a ZIP package, which will fail if the ZIP file is corrupt, has bad info in the header, or is otherwise incomplete.
 
