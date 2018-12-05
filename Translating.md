@@ -20,6 +20,8 @@ EPUBCheck 4.0 added *i18n* support. Feel free to translate the Java message prop
 * `nl` - Dutch
   * *Merijn de Haen*
 * `ko_KR` - Korean
+* `pt_BR` - Protuguese (Brazil)
+  * *Thiago Oliveira*
 
 
 ## Report typos and fixes
