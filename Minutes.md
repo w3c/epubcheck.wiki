@@ -1,11 +1,96 @@
 # EPUBCheck developers meetings
 
+* [Jan 7, 2019](#2019-01-07)
+* [Dec 17, 2018](#2018-12-17)
+* [Dec 10, 2018](#2018-12-10)
 * [Dec 3, 2018](#2018-12-03)
 * [Nov 26, 2018](#2018-11-26)
 * [Nov 19, 2018](#2018-11-19)
 * [Nov 12, 2018](#2018-11-12)
 * [Nov 5, 2018](#2018-11-05)
 * [Oct 8, 2018](#2018-10-08)
+
+## 2019-01-07
+
+### Status of the alpha release
+
+Nothing much new, due to flu + holidays. Some good progress was made on porting the schemas from validator.nu, but it's still not ready. Romain still targets an alpha release before Jan 10 if possible.
+
+No news from `w3t-sys` about reusing `org.w3` or `org.w3c` as the Maven group ID for EPUBCheck. The alpha can be released only as a ZIP on GitHub, no need for a Maven artifact.
+
+Romain also looked at PR [#933](https://github.com/w3c/epubcheck/pull/933), looks good. It can be integrated that in the alpha.
+
+
+### Status of 4.1.1
+
+No significant progress either; we are basically giving more time to translators. Romain will ping Tobias to make sure we're in sync before releasing.
+
+There are a few other PRs to include; Romain started reviewing them and nothing problematic.
+
+### Other progress on EPUB 3.2 implem
+
+We’ll prioritize and assign all the issues after the alpha release. Until then, we looked at a couple easy picks, reasonably isolated: [#870](https://github.com/w3c/epubcheck/issues/870), [#902](https://github.com/w3c/epubcheck/issues/902), some of the vocabulary-related issues.
+
+### AOB
+
+A couple things:
+1. Romain didn't have the time to review PR [#828](https://github.com/w3c/epubcheck/pull/828) from Daniel Persson (test cleanup). Still high prio after the coming releases.
+
+2. the http://validator.idpf.org service is currently outdated to v4.0.2, and a couple people asked on Twitter when it will be updated to v4.1.0. Romain will see with Marisa to try and update it to v4.1.x ASAP.
+
+Regarding the domain name, it sounds a bit odd to keep the service under `idpf.org`. Given that maintaining the service has a cost, and the service is ostly a demo tool anyway (10MB limitation), it could even be shut down. In any case, the issue should be raised to the SC.
+
+## 2018-12-17
+
+**Participants**: Avneesh, Daniel, Matt, Tom
+
+### Package Document Schemas
+
+Matt is giving the package schema changes a review. Wondering where should these be committed? Should they be copied there and then create a PR of the same in epubcheck, or is there any way to automate a pull of the files?
+
+If the CG want our schemas to be referenced externally in specs or elsewhere, the we could possibly maintain two separate versions; but as it seems ongoing maintenance isn't needed, let’s put them all in the `/30` directories and override the new schemas.
+
+A couple months ago, the CG agreed that they will make EPUBCheck shema public and not invest on recreating EPUB 3.x schema. But the appendix still points at the epub revision repository. Maybe we should re-open an issue that the appendix should point to the epubcheck repository location? In any case, it’s better to have only one schema source to maintain.
+
+### Roadmap and licensing
+
+Alpha release is scheduled in december. We will not distribute it as a Maven artifact until we decide whether to change the group ID to a W3C name. The alpha will be released as a ZIP on GitHub’s release page.
+
+As for the license, Wendy Seltzer will suggest appropriate approach for licensing (MIT/BSD, Copyright and CLA) within this week.
+
+_Note: no meetings in the next two weeks, due to end of year holidays_
+
+## 2018-12-10
+
+**Participants**: Avneesh, Matt, Romain, Tom, Daniel P.
+
+### Updating XHTML and SVG schemas
+
+Romain started to look at updating the schemas. Git spelunking on the current schemas is impossible, as they were initially developed in a separate 3.x branch on svn and the old history was lost with the migration to github. Trying to figure out if a drop-in replacement with schemas from the Nu HTML Checker could be envisioned.
+
+The schema readme says:
+
+> The modules are derived from the schemas used in the validator.nu service [3].
+>
+> The schema for for EPUB3 XHTML Content Documents is not continuously updated to reflect the latest version of the W3C HTML5 specification; it is a static representation of the EPUB3 XHTML Content Document definition, and changes to it occur only in conjunction with new releases of the EPUB3 specification.
+
+We can grab the nu stuff and just have to adapt it similarly to allow the epub elements. We need to extend the definition to add elements. Basically just use the same driver file but update to match the nu modules
+
+We'll try to make EPUB-specific additions as external as possible, to possibly help non-conflicting updates to the validator.nu upstream
+
+As for SVG schemas, it seems Makoto was in favor of updating to validator.nu schemas as well, see [#779](https://github.com/w3c/epubcheck/issues/779).
+
+### Option to enable/disable CSS validation
+
+Tom started taking a look at adding the switch we discussed last week for being able to turn CSS validation on/off. Trying to see what's the best way to pass things through.
+
+This info could belong to the `ValidationContext` object, if we add a `Map<String,Object>` named `features` (or `config`?) to hold the info (and potentially other things).
+
+We looked at how all this is initialized in the primary `EpubChecker.java` entry points and code flows. The class contains duplicate code and entry points. Tom will try to refactor and simplify it.
+
+### Tests cleanup
+
+Daniel Persson finished batch 1 of the test conversion. The old `cli_Test`, `api_Test` and the `cli` directory have a new home in the tools directory and API directory as would be appropriate and all tests are commented and the old are deprecated. Now waiting for feedback.
 
 ## 2018-12-03
 
