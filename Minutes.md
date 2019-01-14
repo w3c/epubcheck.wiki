@@ -1,5 +1,6 @@
 # EPUBCheck developers meetings
 
+* [Jan 14, 2019](#2019-01-14)
 * [Jan 7, 2019](#2019-01-07)
 * [Dec 17, 2018](#2018-12-17)
 * [Dec 10, 2018](#2018-12-10)
@@ -10,7 +11,50 @@
 * [Nov 5, 2018](#2018-11-05)
 * [Oct 8, 2018](#2018-10-08)
 
+## 2019-01-14
+
+**Participants**: Daniel, Matt, Romain, Tom
+
+### Alpha 1
+
+EPUBCheck v4.2.0-alpha-1 was released today! 🎉
+
+### Checking Deprecated Features
+
+We discussed what to do with the existing checks related to the newly deprecated features. For isntance for `epub:switch`: it used to require declaring the `switch` property in the OPF; should we keep on checking that? or just remove this check altogether now that the element is deprecated?
+
+**RESOLUTION** keep the tests. Deprecated only means it shouldn't be used, but if someone does EPUBCheck should still be reporting that the feature has been used properly.
+
+Another issue is about the `bindings` element, as it used to be treated as an acceptable fallback for unknown object types. Now that `bindings` is deprecated, should it sill be accepted as a valid fallback?
+
+**RESOLUTION** keep on considering `bindings` as a valid fallback, and raise the issue to the CG for confirmation.
+
+### Schema updates
+
+All the static schemas have been updated to use the latest ones from validator.nu. That includes HTML (+RDFa), SVG, MathML (although this latter is pretty much a copy/paste from the MathML spec).
+
+We will push a patch against the original sources, to document the tweaks we made (mostly changes about element/attribute datattypes).
+
+Should we try to import these schemas as a git submodule, and add the tweaking as a build step?
+
+**RESOLUTION**: keep updating schemas manually; time will be better spent later on doing a full migration to validator.nu.
+
+### Closing completed issues
+
+The issues included in alpha-1 are marked as `completed`, but not closed. Do we want to keep them opened during the whole 3.2 work duration?
+or instead close them as we merge them to the `next/4.2.0` branch to unpile the tracker?
+
+**RESOLUTION** close the issues as we include them in alpha/beta releases.
+
+### AOB
+
+We will now prepare the v4.1.1 release.
+
+We will can go through the tracker and prioritize/assign remaining EPUB 3.2 issues next week.
+
 ## 2019-01-07
+
+**Participants**: Avneesh, Matt, Tom, Romain
 
 ### Status of the alpha release
 
