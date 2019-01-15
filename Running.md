@@ -141,3 +141,13 @@ When using expanded mode, there's an optional flag `-save` to save the created a
  * `-out file.xml` outputs an assessment XML document
  * `-quiet` or `-q` outputs only if there is any warning or error
  * `-help`, `--help` or `-?` displays a help message
+
+## Troubleshooting
+
+### `java.lang.StackOverflowError`
+
+If EPUBCheck crashes with a `StackOverflowError`, try adjusting the thread stack size of your Java Virtual Machine. With most Java distributions, this can be done by using the `-Xss` option of the `java` command, like in the following example:
+
+```
+java -Xss512k -jar epubcheck.jar moby-dick.epub
+```
