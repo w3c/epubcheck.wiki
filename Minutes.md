@@ -1,5 +1,6 @@
 # EPUBCheck developers meetings
 
+* [Jan 21, 2019](#2019-01-21)
 * [Jan 14, 2019](#2019-01-14)
 * [Jan 7, 2019](#2019-01-07)
 * [Dec 17, 2018](#2018-12-17)
@@ -10,6 +11,42 @@
 * [Nov 12, 2018](#2018-11-12)
 * [Nov 5, 2018](#2018-11-05)
 * [Oct 8, 2018](#2018-10-08)
+
+## 2019-01-21
+
+**Participants**: Avneesh, Daniel, Matt, Romain
+
+### Status of 4.1.1
+
+The target date for the release of 4.1.1 is set to Jan 22 (tomorrow).
+
+A few issues labelled as `type: bug` have been [included to the milestone](https://github.com/w3c/epubcheck/milestone/6?closed=1), to unpile the backlog.
+
+There are a couple remaining issues and PRs to merge, but no hurdles.
+
+4.1.1 was a good opportunity to unpile some old bugs; some were major flaws, some other quite old issues. Most of the remaining issues identified as `type: bug` are now mostly either planned for 4.2.0, or waiting for feedback, or blocked by bug fixes from 3d party dependencies. The are probably other bugs in the issue backlog, which may just not have been labelled as such.
+
+We wil go through the backlog of issues before the final 4.2.0 release, to make sure everything is properly triaged, and any major issue is tackled in 4.2.0.
+
+### Status of 4.2.0 (EPUB 3.2)
+
+A few issues that had been fixed in Matt's Package doc schema update were close; there are 35 issues left, identified as impacting the support for EPUB 3.2.
+
+Most of the remaining issues are related to the following topics:
+- vocab-related issues
+- resources-related issues (CMT changes, foreign/remote rule updates)
+- some schema-related issues
+- some CSS-related issues
+
+We will publish a beta release on the 2nd half of February (nearly feature complete, but not necessarily 100%), and a first release candidate (100% feture complete) in the first half of March.
+
+We didn't received a lot of feedback (issues) on alpha-1. We will ask again on Twitter.
+
+### validator.idpf.org
+
+We now have the credentials to connect to the (DAISY-owned) AWS space where the validator service is hosted. We will try to update the service to v4.1.1 as soon as it is released.
+
+We will also try to gather usage stats, in order to estimate if it’s relevant to keep maintaining this service. We don't have web analytics, but we can try to extract some info from the log files. We will forward any relevant info or data to the steering committee (via Tzviya and Luc).
 
 ## 2019-01-14
 
