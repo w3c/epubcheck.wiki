@@ -1,5 +1,6 @@
 # EPUBCheck developers meetings
 
+* [Jan 28, 2019](#2019-01-28)
 * [Jan 21, 2019](#2019-01-21)
 * [Jan 14, 2019](#2019-01-14)
 * [Jan 7, 2019](#2019-01-07)
@@ -11,6 +12,36 @@
 * [Nov 12, 2018](#2018-11-12)
 * [Nov 5, 2018](#2018-11-05)
 * [Oct 8, 2018](#2018-10-08)
+
+## 2019-01-28
+
+**Participants**: Avneesh, Daniel K, Romain, Tom
+
+### Status of validator.idpf.org
+
+The http://validator.idpf.org service has been updated to run EPUBCheck v4.1.1. There are known stability issues, which are not new, the server needs to be restarted more often than not. These will need to be further investigated if the service is to be maintained in the long term.
+
+### Status of 4.2.0 (EPUB 3.2)
+
+The `master` branch was merged to `next/v4.2.0`, to include the latest fixes from v4.1.1.
+
+The Maven group ID is now `org.w3c`. Snapshots are automatically published to Sonatype’s OSS Maven repository, when building the `next/v4.2.0` branch.
+
+Some progress made on issue #870, tests now need to be written.
+
+A couple pull requests need to be reviewed. 
+
+### Roadmap
+
+The next version will be `v4.2.0-beta`, to be released in February. The deadline is Feb 25, but an earlier release is possible. The beta will be nearly feature-complete, not necessarily 100%. A 100% feature-complate release candidate will follow in March.no more hindrance to the release process.
+
+### AOB
+
+We discussed a few practical development questions:
+
+- the whole `com.adobe.epubcheck.ctc` pacakge will be refactored after v4.2.0 (deprecated and merged into the main checker code), so no need to spend much time on improving its API.
+- how to write new tests; more serious cleanup postponed until after v4.2.0
+- the messages and reporting API could be simplified and revamped as well.
 
 ## 2019-01-21
 
