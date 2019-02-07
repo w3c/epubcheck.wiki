@@ -1,5 +1,6 @@
 # EPUBCheck developers meetings
 
+* [Feb 4, 2019](#2019-02-04)
 * [Jan 28, 2019](#2019-01-28)
 * [Jan 21, 2019](#2019-01-21)
 * [Jan 14, 2019](#2019-01-14)
@@ -12,6 +13,28 @@
 * [Nov 12, 2018](#2018-11-12)
 * [Nov 5, 2018](#2018-11-05)
 * [Oct 8, 2018](#2018-10-08)
+
+## 2019-02-04
+
+**Participants**: Avneesh, Matt, Romain, Tom
+
+### Status of 4.2.0 (EPUB 3.2)
+
+Rather slow progress last week. A (big) PR is on its way for implementations of new checks related to the EPUB Structural Semantics Vocabulary.
+
+Question about the `prism` and `msv` reserved prefixes: they came out of the AHL stuff; low priority, but they will be registered in EPUBCheck since they're part of the spec.
+
+Discussion about issue [#870](https://github.com/w3c/epubcheck/issues/870). This seems to be covered by more generic checks already (reporting `RSC-001` or `RSC-006`). This led to discussing the new restriction on `script` elements (can't be a remote resource); the restriction is intended for JS `script` resources but not necessarily to other media types. This is a spec issue that will need to be brought to the CG.
+
+### Assignments of issues
+
+We started to review and assign pending issues labelled as [`spec: EPUB 3.2`](https://github.com/w3c/epubcheck/issues?q=is%3Aissue+is%3Aopen+label%3A%22spec%3A+EPUB+3.2%22).
+
+- Issue #932 (validation of custom elements) needs somed investigation on what we can do and report. Maybe it needs to be postponed to when we better integrate with validator.nu.
+- Issues about JS content: there's not much EPUBCheck can do. There's some existing code that will check the JS internals, but the parsing is regex based and quite brittle. We'll probably have to consider these out of scope and close as `wontfix`.
+- Probably nothing to do for the Unicode spec reference update.
+
+Issues review to be continued asynchronously…
 
 ## 2019-01-28
 
