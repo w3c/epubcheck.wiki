@@ -17,7 +17,7 @@ EPUBCheck 4.0 added *i18n* support. Feel free to translate the Java message prop
   * *Vincent Gros ([@vincent-gros](https://www.github.com/vincent-gros))*
 * `it` - Italian
   * *Alberto Pettarin ([@pettarin](https://www.github.com/pettarin))*
-  * *Fondazione LIA (esp. Elisa Molinari)*
+  * *Fondazione LIA (esp. Elisa Molinari, Gregorio Pellegrino)*
 * `nl` - Dutch
   * *Merijn de Haen*
 * `ko_KR` - Korean
