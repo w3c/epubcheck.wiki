@@ -17,11 +17,17 @@ EPUBCheck 4.0 added *i18n* support. Feel free to translate the Java message prop
   * *Vincent Gros ([@vincent-gros](https://www.github.com/vincent-gros))*
 * `it` - Italian
   * *Alberto Pettarin ([@pettarin](https://www.github.com/pettarin))*
+  * *Fondazione LIA (esp. Elisa Molinari)*
 * `nl` - Dutch
   * *Merijn de Haen*
 * `ko_KR` - Korean
+  * *Woongyoung Park*
 * `pt_BR` - Portuguese (Brazil)
   * *Thiago de Oliveira Pereira ([@thiagoeec](https://www.github.com/thiagoeec))*
+* `da` - Danish
+  * *Marianne Gulstad ([@MyDK](https://www.github.com/MyDK))*
+* `zh_TW` - Traditional Chinese (Taiwan)
+  * *Bobby Tung* ([@bobbytung](https://github.com/bobbytung))*
 
 
 ## Report typos and fixes
