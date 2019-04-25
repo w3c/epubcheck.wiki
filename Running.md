@@ -149,5 +149,5 @@ When using expanded mode, there's an optional flag `-save` to save the created a
 If EPUBCheck crashes with a `StackOverflowError`, try adjusting the thread stack size of your Java Virtual Machine. With most Java distributions, this can be done by using the `-Xss` option of the `java` command, like in the following example:
 
 ```
-java -Xss512k -jar epubcheck.jar moby-dick.epub
+java -Xss1024k -jar epubcheck.jar moby-dick.epub
 ```
