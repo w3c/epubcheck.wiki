@@ -151,3 +151,13 @@ If EPUBCheck crashes with a `StackOverflowError`, try adjusting the thread stack
 ```
 java -Xss1024k -jar epubcheck.jar moby-dick.epub
 ```
+
+### `File not found`
+
+If EPUBCheck fails because of Unicode characters in file paths, the following command line parameters can be used:
+
+```
+java -Dsun.jnu.encoding=UTF8 -Dfile.encoding=UTF8 -jar epubcheck.jar "Mały Książę - Antoine de Saint-Exupéry.epub"
+```
+
+("Mały Książę" = "Le Petit Prince" in Polish)
