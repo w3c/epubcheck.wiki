@@ -152,7 +152,9 @@ If EPUBCheck crashes with a `StackOverflowError`, try adjusting the thread stack
 java -Xss1024k -jar epubcheck.jar moby-dick.epub
 ```
 
+
 ### "File not found" error
+
 
 If EPUBCheck fails because of Unicode characters in file paths, the following command line parameters can be used:
 
