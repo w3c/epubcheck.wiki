@@ -144,17 +144,7 @@ When using expanded mode, there's an optional flag `-save` to save the created a
 
 ## Troubleshooting
 
-### `java.lang.StackOverflowError`
-
-If EPUBCheck crashes with a `StackOverflowError`, try adjusting the thread stack size of your Java Virtual Machine. With most Java distributions, this can be done by using the `-Xss` option of the `java` command, like in the following example:
-
-```
-java -Xss1024k -jar epubcheck.jar moby-dick.epub
-```
-
-
-### "File not found" error
-
+### `File not found` error
 
 If EPUBCheck fails because of Unicode characters in file paths, the following command line parameters can be used:
 
@@ -163,3 +153,12 @@ java -Dsun.jnu.encoding=UTF8 -Dfile.encoding=UTF8 -jar epubcheck.jar "Mały Ksi�
 ```
 
 ("Mały Książę" = "Le Petit Prince" in Polish)
+
+### `java.lang.StackOverflowError`
+
+If EPUBCheck crashes with a `StackOverflowError`, try adjusting the thread stack size of your Java Virtual Machine. With most Java distributions, this can be done by using the `-Xss` option of the `java` command, like in the following example:
+
+```
+java -Xss1024k -jar epubcheck.jar moby-dick.epub
+```
+
