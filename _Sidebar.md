@@ -13,6 +13,7 @@
   * [[Building EPUBCheck|Build]]
   * [[How EPUBCheck works|Process]]
     * [[MediaOverlays|MediaOverlays]]
+  * [[EPUBCheck Test Suite|TestSuite]]
   * [[Status and Workplans|WorkPlan]]
     * [[Test Suite Cleanup|TestSuiteCleanup]]
     * [[Minutes]]
