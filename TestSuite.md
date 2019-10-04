@@ -196,6 +196,9 @@ Writing a new test case for EPUBCheck consists of describing a scenario in a pla
 _Note_: the steps in this reference are described using the [Cucumber expression](https://cucumber.io/docs/cucumber/cucumber-expressions/) used in the matching step definition. 
 In this notation, text in parenthesis is optional text, text in curly brackets identify typed parameters, and text around a slash character denotes alternative spellings.
 
+_Note_: If you’re writing a test and find a use case for a new step that is not in this collection of steps,
+please [file an issue](https://github.com/w3c/epubcheck/issues/new) or [submit a pull request](https://github.com/w3c/epubcheck/compare)!
+
 #### Setting the location of test files
 
 ---
@@ -230,11 +233,11 @@ it indicates that EPUBCheck is instantiated with its default configuration.
 This step is used to configure the type of file expected as input to EPUBCheck.
 The `{checkerMode}` parameter can be any of the following values (case insensitive):
 - `full publication`
-- `media overlays document`
-- `navigation document`
-- `package document`
-- `svg content document`
-- `xhtml content document`
+- `Media Overlays Document`
+- `Navigation Document`
+- `Package Document`
+- `SVG Content Document`
+- `XHTML Content Document`
 
 **Examples**:
 ```
@@ -297,7 +300,26 @@ Scenario Outline: valid EPUB <EPUB>
 ---
 **Step**: `no( other) warning(s)/error(s) or error(s)/warning(s) are/is reported`
 
-_TODO_ further describe this step
+This step asserts that the stack of warnings and error messages reported by EPUBCheck is empty.
+It may be used either:
+- as the first assertion step, to verify that no errors or warnings _at all_ were reported by EPUBCheck,
+  i.e. that the input is fully conforming to the specifications.
+  In that case, the word "other" should be ommitted ("no warnings or errors are reported").
+- following assertion steps which checked that some isses were reported, to verify that no _other_ issues were found.
+  In that case, the word "other" should be present ("no other errors or warnings are reported").
+
+It is important to note that the assertion steps _consume_ the messages.
+For example, when a test description to use a sequence of assertions like:
+
+```
+Then error X is reported
+And warning Y is reported
+And no other warnings or errors are reported
+```
+
+the first step asserts that error X exists in the list of reported messages and consumes it; the next step asserts that warning Y exists and consumes it; finally the last step verifies that the list of messages is left with no other warnings or errors.
+
+
 
 **Examples:**
 ```
@@ -305,65 +327,105 @@ Then no errors or warnings are reported
 ```
 
 ```
+Then no error is reported
+```
+
+```
 And no other errors or warnings are reported
+```
+
+```
+And no other warnings are reported
 ```
 
 ---
 **Step**: `(the ){severity} {messageId} is reported`
 
-_TODO_ further describe this step
+This step asserts that a specific message (typically a warning or error) was reported by EPUBCheck.
+The `{severity}` parameter must be a case-insensitive match to either `ERROR`, `WARNING`, `INFO`, `USAGE`, or `FATAL`.
+The `messageId` parameter must be a cases-sensitive match to an EPUBCheck message ID, as defined in the [`MessageId.java` class](https://github.com/w3c/epubcheck/blob/master/src/main/java/com/adobe/epubcheck/messages/MessageId.java) (for example, `RSC-005`, or `PKG-010`, or `OPF-086b`).
+Message IDs can use a hyphen ('-') or an underscore ('_') interechangeably.
 
 **Examples:**
 ```
 Then error RSC-005 is reported
 ```
 
+```
+Then WARNING RSC-009 is reported
+```
+
 ---
 **Step**: `(the ){severity} {messageId} is reported {int} time(s)`
 
-_TODO_ further describe this step
+This step asserts that a specific message (typically a warning or error) was reported several times by EPUBCheck.
+The `{severity}` parameter must be a case-insensitive match to either `ERROR`, `WARNING`, `INFO`, `USAGE`, or `FATAL`.
+The `messageId` parameter must be a cases-sensitive match to an EPUBCheck message ID, as defined in the [`MessageId.java` class](https://github.com/w3c/epubcheck/blob/master/src/main/java/com/adobe/epubcheck/messages/MessageId.java) (for example, `RSC-005`, or `PKG-010`, or `OPF-086b`).
+Message IDs can use a hyphen ('-') or an underscore ('_') interechangeably.
+The `{int}` paraameter must be an integer, equals to the number of times the message is expected to be reported.
+
+It is important to note that this step asserts that the message is reported **at least** the given number of times.
+In order to ensure that it is not reported more than that, the step must be combine with a "no other warnings or errors are reported" step.
 
 **Examples:**
 ```
 Then error RSC-005 is reported 3 times
 ```
 
+```
+And warning RSC-009 is reported 1 time
+```
+
 ---
 **Step**: `(the )following {severity}( ID)(s) are/is reported`
 
-_TODO_ further describe this step
+This step asserts that a list of messages of a same severity (typically error or warning) are reported by EPUBCheck.
+The `{severity}` parameter must be a case-insensitive match to either `ERROR`, `WARNING`, `INFO`, `USAGE`, or `FATAL`.
+A list of expected message IDs must be given as a [data table](https://cucumber.io/docs/gherkin/reference/#data-tables), in the fist column.
+Each element in the list must be a cases-sensitive match to an EPUBCheck message ID, as defined in the [`MessageId.java` class](https://github.com/w3c/epubcheck/blob/master/src/main/java/com/adobe/epubcheck/messages/MessageId.java) (for example, `RSC-005`, or `PKG-010`, or `OPF-086b`).
+Message IDs can use a hyphen ('-') or an underscore ('_') interechangeably.
+A second column of the data table can be used to specify a text string that the reported message is expected to contain.
 
 **Examples:**
 ```
-Then the following error IDs are reported
-      | RSC-005 |
-      | RSC-005 |
+Then the following warning IDs are reported
+      | RSC-017 |
+      | RSC-018 |
 ```
 
 ```
 Then the following errors are reported
-      | RSC-005 | some text       |
-      | RSC-005 | some other text |
+      | RSC-005 | attribute "foo" not allowed here |
+      | RSC-005 | element "bar" not allowed here   |
 ```
 
 ---
 **Step**: `(the )message is {string}`
 
-_TODO_ further describe this step
+This step asserts that the text of the last consumed message is equal to the given content.
+The `{string}` parameter is the expected text of the message.
+
+This step should only be used after a step that verified that a given message ID was reported.
 
 **Examples:**
 ```
-And the message is 'some text'
+Then error RSC-005 is reported
+And the message is 'attribute "foo" not allowed here'
 ```
 
 ---
 **Step**: `(the )message contains {string}`
 
-_TODO_ further describe this step
+This step asserts that the text of the last consumed message contains the given content.
+The `{string}` parameter is the text that the message is expected to contain.
+
+This step should only be used after a step that verified that a given message ID was reported.
 
 **Examples:**
+
 ```
-And the message contains 'element "epub:x" not allowed here'
+Then error RSC-005 is reported
+And the message contains 'Duplicate ID'
 ```
 
 ---
@@ -504,7 +566,7 @@ The feature files describing the tests related to the EPUB 2.0.1 specifications 
 - `package-epub.feature`
 - `resources-epub.feature`
 
-Note: this categorization of tests in feature files may not be definitive. The organization can easily be adapted and may evolve depending on test writers and developers feedback. Feel free to file an issue or a pull request to request the addition of a feature file, or suggest an improvement to this organization.
+Note: this categorization of tests in feature files may not be definitive. The organization can easily be adapted and may evolve depending on test writers and developers feedback. Feel free to [file an issue](https://github.com/w3c/epubcheck/issues/new) or [submit a pull request](https://github.com/w3c/epubcheck/compare) to add a new feature file, or suggest an improvement to this organization.
 
 #### Test files organization
 
