@@ -29,11 +29,11 @@ The steps below must be followed for each test to be ported:
 If the latter, the test should be ported as several test cases.
 3. Make sure the test file content is as minimal as possible.
    Remove all unnecessary content.
-   Ideally, all test files should be based on the minimal EPUB content, adding only what is necessary for the featue being tested.
+   Ideally, all test files should be based on the minimal EPUB content, adding only what is necessary for the feature being tested.
 4. For each rule identified in steps 1 & 2 above, add a Gherkin scenario to the relevant feature file.
-   See the [feature file organization](https://github.com/w3c/epubcheck/wiki/TestSuiteCleanup#feature-files-organization) to know more on which feature file to use.
+   See the [feature files organization](https://github.com/w3c/epubcheck/wiki/TestSuiteCleanup#feature-files-organization) to know more on which feature file to use.
 5. Rename the related test file (or directory, for expanded EPUBs) according to the naming convention, and move it to the appropriate location.
-   See the [test files organization](https://github.com/w3c/epubcheck/wiki/TestSuiteCleanup#test-files-organization) to know more on where to move test files.
+   See the [test input files organization](https://github.com/w3c/epubcheck/wiki/TestSuiteCleanup#test-input-files-organization) to know more on where to move test files.
 
 Rinse and repeat for each JUnit test to be ported. The list of test classes to be ported is available in the next section.
 

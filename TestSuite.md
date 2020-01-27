@@ -1,4 +1,4 @@
-# EPUBCheck Test Suite
+# 1. EPUBCheck Test Suite
 
 <!-- TOC depthfrom:2 -->
 
@@ -11,21 +11,27 @@
         - [Configuring EPUBCheck](#configuring-epubcheck)
         - [Running EPUBCheck](#running-epubcheck)
         - [Expecting EPUBCheck results](#expecting-epubcheck-results)
-    - [Test Files Organization](#test-files-organization)
+    - [Test Resources Organization](#test-resources-organization)
         - [Directory layout](#directory-layout)
         - [Feature files organization](#feature-files-organization)
-        - [Test files organization](#test-files-organization)
+        - [Test input files organization](#test-input-files-organization)
     - [Underlying Java code](#underlying-java-code)
+        - [Test Runners](#test-runners)
+        - [Step definitions](#step-definitions)
+        - [Type configuration](#type-configuration)
+        - [Domain classes](#domain-classes)
 - [Unit tests](#unit-tests)
 - [Integration tests](#integration-tests)
 - [How to Run Tests](#how-to-run-tests)
     - [Running tests from the command line](#running-tests-from-the-command-line)
     - [Running tests from the development environment](#running-tests-from-the-development-environment)
     - [Tips to run and debug a single test](#tips-to-run-and-debug-a-single-test)
+    - [Troubleshooting](#troubleshooting)
+        - [`UndefinedThrowable` exception](#undefinedthrowable-exception)
 
 <!-- /TOC -->
 
-## Introduction
+## 1.1. Introduction
 
 The primary purpose of EPUBCheck is to assert whether an EPUB publication (or compoenent thereof) conforms to the EPUB specifications.
 EPUBCheck is used daily by ebook authors, publishers, and distributors, as a quality assurance tool.
@@ -53,9 +59,9 @@ Tests can also be executed on demand during the development, individually or not
 For more information on how the tests can be executed, refer to the section [How to Run Tests](#how-to-run-tests).
 
 
-## Functional Tests
+## 1.2. Functional Tests
 
-### Overview
+### 1.2.1. Overview
 
 EPUBCheck’s _functional tests_ form the biggest and most crucial part of the test suite.
 Their role is to verify that EPUBCheck correctly evaluates the conformance criteria defined in the EPUB specifications.
@@ -75,7 +81,7 @@ The following sections describe:
 - the [directory organization and naming conventions for test files](#test-files-organization)
 - the [underlying Java code](#underlying-java-code) for step definitions, Cucumber typing configuration, EPUBCheck glue code, etc. (this section is targeted at EPUBCheck developers, and is not required reading for people who only want to contribute new tests).
 
-### A Cucumber Test
+### 1.2.2. A Cucumber Test
 
 Test cases, also known as _scenarios_ in Cucumber lingo, are defined in _feature files_ (files with a `.feature` extension) as a set of readable instructions, called _steps_.
 Here is an example of the content of a simple feature file:
@@ -111,7 +117,8 @@ Feature: Validate EPUB 3
 ```
 
 The title (here, "Validate EPUB 3") should briefly identify the topic or feature being tested.
-It will be present in the test report produced by Cucumber, and can be used by the evaluator to know what the tests are about.
+It will be present in the test report produced by Cucumber, and help to quickly know what the tests are about.
+_TODO_ explain how free-form descriptions can also be used to further describe what is being tested.
 
 The next lines contain a longer description of the topic or feature being tested:
 
@@ -144,7 +151,8 @@ These steps and their syntax are described at length in the [Steps Reference](#s
 The rest of the feature file basically consists of `Scenario` sections.
 Each scenario describes one test case, as a sequence of steps.
 It also has a title, consisting of the text string after the colon character following the `Scenario` keyword.
-The scenario titles are arbitrary; they are used to identify the different scenarios in the test report.
+The scenario titles should describe what the test is about;
+they are notably displayed in the test report, and can be used to identify the purpose of the test case.
 
 For instance, the first `Scenario` in our example feature file is named "valid EPUB" and checks that no errors or warnings are reported when EPUBCheck is run on a minimalistic valid EPUB:
 
@@ -191,7 +199,7 @@ Each step should correspond to a matching _step definition_, i.e. a Java method 
 However, test authors typically do not have to write any line of Java code themselves, as the EPUBCheck test suite already includes a collection of step definitions which intend to cover the variety of EPUBCheck test cases.
 Writing a new test case for EPUBCheck consists of describing a scenario in a plain text feature file, using any of the readily available steps listed in the [Steps reference](#steps-reference) below.
 
-### Steps reference
+### 1.2.3. Steps reference
 
 _Note_: the steps in this reference are described using the [Cucumber expression](https://cucumber.io/docs/cucumber/cucumber-expressions/) used in the matching step definition. 
 In this notation, text in parenthesis is optional text, text in curly brackets identify typed parameters, and text around a slash character denotes alternative spellings.
@@ -199,7 +207,7 @@ In this notation, text in parenthesis is optional text, text in curly brackets i
 _Note_: If you’re writing a test and find a use case for a new step that is not in this collection of steps,
 please [file an issue](https://github.com/w3c/epubcheck/issues/new) or [submit a pull request](https://github.com/w3c/epubcheck/compare)!
 
-#### Setting the location of test files
+#### 1.2.3.1. Setting the location of test files
 
 ---
 **Step**: `(EPUB )test files located at {string}`
@@ -219,7 +227,7 @@ Given test files located at '/epub3/files/content-document-xhtml/'
 ```
 ---
 
-#### Configuring EPUBCheck
+#### 1.2.3.2. Configuring EPUBCheck
 
 ---
 **Step**: `EPUBCheck with default settings`
@@ -253,8 +261,54 @@ Given EPUBCheck configured to check a navigation document
 ```
 
 ---
+**Step**: `EPUBCheck configured with the ('){profile}(') profile`
 
-#### Running EPUBCheck
+This step is used to configure the validation profile used by EPUBCheck.
+A profile is used to run enable the checks related to a specific EPUB satellite specification (like EDUPUB, EPUB Indexes, EPUB Dictionaries, etc.).
+The `{profile}` parameter can be any of the following values (case insensitive):
+- `default` (the default value), used to validate against the main EPUB specifications
+- `dict`, used to validate against the [EPUB Dictionaries and Glossaries](http://www.idpf.org/epub/dict/epub-dict.html) specification
+- `edupub`, used to validate against the [EPUB for Education](http://www.idpf.org/epub/profiles/edu/spec/) specification (aka EDUPUB)
+- `idx`, used to validate against the [EPUB Indexes](http://www.idpf.org/epub/idx/epub-indexes.html) specification
+- `preview`, used to validate against the [EPUB Previews](http://www.idpf.org/epub/previews/) specification
+
+**Examples**:
+```
+Given EPUBCheck configured with the default profile
+```
+
+```
+Given EPUBCheck configured with the EDUPUB profile
+```
+
+```
+Given EPUBCheck configured with the 'dict' profile
+```
+
+---
+**Step**: `the reporting level is set to {checkerMode}`
+
+This step is used to configure the severity of the reported messages.
+The `{severity}` parameter can be any of the following values (case insensitive):
+- `fatal`
+- `error`
+- `warning`
+- `info` (default)
+- `usage`
+- `suppressed`
+
+**Examples**:
+```
+And the reporting level is set to Usage
+```
+
+```
+Given the reporting level set to Error
+```
+
+---
+
+#### 1.2.3.3. Running EPUBCheck
 
 ---
 **Step**: `checking EPUB/document/file {string}`
@@ -296,7 +350,7 @@ Scenario Outline: valid EPUB <EPUB>
 ```
 ---
 
-#### Expecting EPUBCheck results
+#### 1.2.3.4. Expecting EPUBCheck results
 ---
 **Step**: `no( other) warning(s)/error(s) or error(s)/warning(s) are/is reported`
 
@@ -430,9 +484,9 @@ And the message contains 'Duplicate ID'
 
 ---
 
-### Test Files Organization
+### 1.2.4. Test Resources Organization
 
-#### Directory layout
+#### 1.2.4.1. Directory layout
 
 The source code in EPUBCheck is following the ususal [Maven standard directory layout](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html):
 - Java test sources are located in the `src/test/java` directory
@@ -479,7 +533,7 @@ src/test/resources
         └── …
 ```
 
-#### Feature files organization
+#### 1.2.4.2. Feature files organization
 
 The EPUBCheck test suite includes hundreds of tests for each version of EPUB.
 It would be impractical to include all of them in a single massive feature file.
@@ -568,36 +622,87 @@ The feature files describing the tests related to the EPUB 2.0.1 specifications 
 
 Note: this categorization of tests in feature files may not be definitive. The organization can easily be adapted and may evolve depending on test writers and developers feedback. Feel free to [file an issue](https://github.com/w3c/epubcheck/issues/new) or [submit a pull request](https://github.com/w3c/epubcheck/compare) to add a new feature file, or suggest an improvement to this organization.
 
-#### Test files organization
+#### 1.2.4.3. Test input files organization
 
 All the functional tests for EPUBCheck are based on running EPUBCheck on a sample input file or directory, and inspecting that the returned messages are conforming to the expectations.
 As a result, the test resources directory contains many test files, that are used by the tests described in the feature files.
 This section describes the directory structure and naming convention used to to organize this big collection of test material in a consistent and maintainable manner.
 
-_TODO_ further define the naming convention.
+By convention, the name of test input files follow this pattern:
 
-### Underlying Java code
+```
+{specification}-{description}-{conformance}
+```
+
+where:
+- `{specification}` identifies the specification (or family of specifications) containing the rules being tested, which can be any of:
+  - `core`: the core family of EPUB specifications, including EPUB, EPUB Packages, EPUB Content Documents, and EPUB Open Container Format.
+  - `dictionaries`: the EPUB Dictionaries specification
+  - `edupub`: the EDUPUB specification
+  - `indexes`: the EPUB Indexes specification
+  - `mediaoverlays`: the EPUB Media Overlays specification
+  - _not specified_ for EPUB 2.0.1, which doesn’t have satellite specifications
+- `{description}` identifies the feature or issue covered by this test file.
+  The description is a sequence of words, separated by hyphens ("-").
+  It should be as explicit as possible, but also reasonably terse to avoid overly long file names.
+  The topic or area of the spec (e.g. `schema`, `fixedlayout`, `renditions`, etc.) being tested should be listed first,
+  in order for the files to be grouped together with alphabetical sorting.
+- `{conformance}` must be either `valid`, or a message severity like `error` or `warning`.
+
+For example:
+- `core-content-valid`
+- `core-schema-relaxng-error`
+- `core-schema-duplicate-id-error`
+- `core-aria-role-valid`
+- `core-content-switch-warning`
+- `core-fallback-missing-error`
+
+
+### 1.2.5. Underlying Java code
 
 __Note: this section is targeted at EPUBCheck developers; it is not required reading for people who only want to contribute new tests_
 
-The Java code implementing the functional tests primarily consists of the following classes:
+The Java code used by Cucumber to run the functional tests is in the `org.w3c.epubcheck.test` package, located in usual `src/test/java` directory.
 
-- Test runners:
-  - `RunCucumberTest.java`
-  - `DebugCucumberTest.java`
-- Step definitions:
-  - `ExecutionSteps.java`
-  - `AssertionSteps.java`
-- Type configuration:
-  - `TypeRegistryConfiguration.java`
-- Domain classes:
-  - `TestReport.java`
-  - `MessageInfo.java`
+#### 1.2.5.1. Test Runners
 
-_TODO_: further describe the Java code.
+The test suite comes with a couple Cucumber JUnit runners, which allow the tests to be runnable like any other JUnit tests. These two runners are:
 
+- `RunCucumberTest.java`: the default runner, which will execute all the Gherkin scenarios found in the tests classpath.
+- `DebugCucumberTest.java`: a utility runnerm which will only execute the scenarios marked with the `@debug` tag. See the section “[Tips to run and debug a single test](#tips-to-run-and-debug-a-single-test)” below for more details.
 
-## Unit tests
+#### 1.2.5.2. Step definitions
+
+The step definitions are the Java methods which are invoked for each step in Gherkin scenarios.
+These methods are mapped to the steps using an expression given as a method annotation.
+In the EPUBCheck test suites, the steps are implemented in two classes:
+
+- `ExecutionSteps.java`: contains all the steps related to instantiating and running EPUBCheck
+- `AssertionSteps.java`: contains all the steps related to evaluating expectations on EPUBCheck results.
+
+These classes are injected with a [`TestReport` object](#domain-classes),
+which can be used as a shared state by the different step definitions.
+The [`PicoContainer` library](https://cucumber.io/docs/cucumber/state/#picocontainer) is used as a minimalistic dependency injection solution.
+
+#### 1.2.5.3. Type configuration
+
+Cucumber uses a type registry to know how to convert Gherkin step parameters and data table types to Java types. This registry is configured in the class `TypeRegistryConfiguration`, which notably supports conversion from:
+
+- severity levels (`error`, `warning`, etc) to the `Severity` enumeration defined in EPUBCheck.
+- message IDs (`RSC-005`, `PKG-009`, etc`) to the `MessageId` enumeration defined in EPUBCheck.
+- test input types (`full publication`, `navigation document`, etc) to an enumeration defined in the step implementation classes.
+
+#### 1.2.5.4. Domain classes
+
+The test classes rely on two primary domain classes:
+
+- `TestReport`: this class implements EPUBCheck’s `Report` interface, and is used by EPUBCheck to report all the messages produed during the validation of a file.
+  In addition to the `Report` methods, it contains lookup methods used in assertion steps to verify that the reported messages match the expectations.
+  Each EPUBCheck instance, created for each test case scenario, is configured with a new instance of a `TestReport`.
+  The `TestReport` is injected in the step implementation classes; it is used as a shared state during the step evaluation.
+- `MessageInfo`: a simple representation of an EPUBCheck message, containing information like the message ID, its severity, the message text, etc.
+
+## 1.3. Unit tests
 
 The list of test classes containing unit tests for the various APIs or helper classes is:
 
@@ -617,40 +722,94 @@ The list of test classes containing unit tests for the various APIs or helper cl
 
 _TODO_: describe the topic covered by each test class
 
-## Integration tests
+## 1.4. Integration tests
 
-## How to Run Tests
+## 1.5. How to Run Tests
 
-### Running tests from the command line
+### 1.5.1. Running tests from the command line
 
-To run the whole EPUBCheck test suite:
+The EPUBCheck tests can be executed during the automated build process, based on the Maven tool.
+
+The following command can be used to run a clean build and execute the whole EPUBCheck test suite:
+
 ```
 mvn clean verify
 ```
 
-Note that the previous command will run all the functional, unit, and integration tests.
-To run all the tests except the integration tests, the following command can be used:
+This will run all the functional, unit, and integration tests.
+
+The following command can be used to run a clean build and execute the all the tests but the integration tests:
+
 ```
 mvn clean test
 ```
 
-It is also possible to run a single test class using the `test` property:
+It is also possible to run all the tests from a single test class using the `test` property:
 
 ```
 mvn -Dtest=VocabTest test
 ```
 
-_TODO_: describe what the results look like, how to read them.
+Or
 
-### Running tests from the development environment
+```
+mvn -Dtest=TestCircle#mytest test
+```
+
+For each test class that is executed, the test results will be logged to the standard output,
+like in the following example:
+
+```
+Running org.idpf.epubcheck.util.css.CssParserTest
+Tests run: 123, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 sec - in org.idpf.epubcheck.util.css.CssParserTest
+```
+
+A summary of all the test results is also logged after all the tests have been run:
+
+```
+Results :
+
+Tests run: 1231, Failures: 0, Errors: 0, Skipped: 0
+```
+
+Individual test reports can also be found as files in the `target/surefire-reports` directory.
+
+For more information on running tests with the Maven build tool, refer to the documentation of the [Maven Surefire plugin](https://maven.apache.org/surefire/maven-surefire-plugin/index.html).
+
+### 1.5.2. Running tests from the development environment
 
 Some development environments support running tests from their UI, either natively or with extension plugins.
 
-In Eclipse, the default JUnit plugin can be used to run all the tests, including the Cucumber functional tests (as they're run trought the JUnit Cucumber test runner).
-A Cucumber plugin is also available, which includes formatting for Gherkin feature files, as well as the ability to run Cucumber directly from feature files.
+In Eclipse, the default JUnit plugin can be used to run all the tests, including the Cucumber functional tests (invoked via the JUnit Cucumber test runner). See the official documentation on [running JUnit tests with Eclipse](http://help.eclipse.org/index.jsp?topic=%2Forg.eclipse.jdt.doc.user%2FgettingStarted%2Fqs-junit.htm).
 
-_TODO_: add links to the recommended plugins + list of UI steps to run a test in Eclipse?
+A [Cucumber plugin for Eclipse](https://cucumber.github.io/cucumber-eclipse/) is also available, which includes formatting for Gherkin feature files, as well as the ability to run Cucumber directly from feature files.
 
-### Tips to run and debug a single test
+
+### 1.5.3. Tips to run and debug a single test
+
+When the functional tests are executed using the default JUnit Cucumber runner, `RunCucumberTest`
+- `RunCucumberTest.java`: the default runner, which will execute all the Gherkin scenarios found in the tests classpath.
+- `DebugCucumberTest.java`: a utility runnerm which will only execute the scenarios marked with the `@debug` tag. See the section “[Tips to run and debug a single test](#tips-to-run-and-debug-a-single-test)” below for more details.
+
+
 
 _TODO_: describe how to debug a single Cucumber test, using the `@debug` tag.
+
+### 1.5.4. Troubleshooting
+
+#### 1.5.4.1. `UndefinedThrowable` exception
+
+When writing new functional tests in Gherkin, you may find that an `UndefinedThrowable` exception is raised by Cucumber when running the tests.
+For instance:
+
+```
+io.cucumber.junit.UndefinedThrowable: The step "error RSC-005 is reported" is undefined
+```
+
+This exception is raised when no Java step definition was found to match a specific step in your Gherkin scenario description.
+In the example above, the step which lacked a definition is `error RSC-005 is reported`.
+
+Please check that you’re using steps as documented in the [Steps reference](#steps-reference).
+If your test scenario cannot be sufficiently described using the steps in that default collection,
+please please [file an issue](https://github.com/w3c/epubcheck/issues/new) or [submit a pull request](https://github.com/w3c/epubcheck/compare)!
+
