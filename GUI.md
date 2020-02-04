@@ -7,7 +7,7 @@ EPUBCheck is only published as a command line tool and doesn't have a graphical 
 However, many users understandably find it challenging or impractical to run command line tools (don’t worry, you’re not alone!).
 The applications in the list below provide a user-friendly graphical user interface to EPUBCheck:
 
-* [pagina EPUB-Checker](http://www.pagina-online.de/produkte/epub-checker/) for Windows / Mac / Linux
+* [pagina EPUB-Checker](https://www.pagina.gmbh/produkte/epub-checker/) for Windows / Mac / Linux
 * [ePub Checker](https://itunes.apple.com/us/app/epub-checker/id453480324) for Mac _(Mac App Store only)_
 * [epubcheck GUI](http://www.publishing-systems.org/downloads.php) for Linux / Windows ([video tutorial](https://vimeo.com/132641131))
 * [ECheck](https://github.com/josejuanqm/ECheck) for Mac
