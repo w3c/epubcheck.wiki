@@ -118,7 +118,6 @@ Feature: Validate EPUB 3
 
 The title (here, "Validate EPUB 3") should briefly identify the topic or feature being tested.
 It will be present in the test report produced by Cucumber, and help to quickly know what the tests are about.
-_TODO_ explain how free-form descriptions can also be used to further describe what is being tested.
 
 The next lines contain a longer description of the topic or feature being tested:
 
@@ -184,7 +183,12 @@ A sequence "_given_ a context, _when_ this happens _and_ this also happens, _the
 is more readable than the equivalent sequence "_given_ a context, _when_ this happens _when_ this also happens, _then_ this is expected _then_ this isn't expected",
 or even the also equivalent but illegible sequence "_then_ a context, _then_ this happens _then_ this also happens, _then_ this is expected _then_ this isn't expected".
 
-The second scenario in our sample feature file describes a test for when EPUBCheck is expected to report an error for an invalid EPUB:
+A scenario can also start with _free-form text_.
+Free-form text made of any line preceding the list of steps and not starting with a keyword.
+This can be used to provide a longer detailed description of the feature, when the step sequence is not descriptive enough by itself.
+
+Now let's look at the second scenario in our sample feature file.
+By reading the sequence of steps, we understand that it tests that EPUBCheck reports a single `RSC-005` error for the specific invalid EPUB named `schema-error`.
 
 ```
   Scenario: invalid EPUB
@@ -628,7 +632,7 @@ All the functional tests for EPUBCheck are based on running EPUBCheck on a sampl
 As a result, the test resources directory contains many test files, that are used by the tests described in the feature files.
 This section describes the directory structure and naming convention used to to organize this big collection of test material in a consistent and maintainable manner.
 
-By convention, the name of test input files follow this pattern:
+By convention, names of test input files follow this pattern:
 
 ```
 {specification}-{description}-{conformance}
@@ -666,7 +670,7 @@ The Java code used by Cucumber to run the functional tests is in the `org.w3c.ep
 
 #### 1.2.5.1. Test Runners
 
-The test suite comes with a couple Cucumber JUnit runners, which allow the tests to be runnable like any other JUnit tests. These two runners are:
+The test suite comes with two Cucumber JUnit runners, which can be used to run the Cucmber tests like any other JUnit tests. These two runners are defined in the following Java classes:
 
 - `RunCucumberTest.java`: the default runner, which will execute all the Gherkin scenarios found in the tests classpath.
 - `DebugCucumberTest.java`: a utility runnerm which will only execute the scenarios marked with the `@debug` tag. See the section “[Tips to run and debug a single test](#tips-to-run-and-debug-a-single-test)” below for more details.
@@ -719,8 +723,6 @@ The list of test classes containing unit tests for the various APIs or helper cl
 - `org.idpf.epubcheck.util.css.CssInputStreamTest.java`
 - `org.idpf.epubcheck.util.css.CssParserTest.java`
 - `org.idpf.epubcheck.util.css.CssScannerTest.java`
-
-_TODO_: describe the topic covered by each test class
 
 ## 1.4. Integration tests
 
@@ -787,13 +789,29 @@ A [Cucumber plugin for Eclipse](https://cucumber.github.io/cucumber-eclipse/) is
 
 ### 1.5.3. Tips to run and debug a single test
 
-When the functional tests are executed using the default JUnit Cucumber runner, `RunCucumberTest`
-- `RunCucumberTest.java`: the default runner, which will execute all the Gherkin scenarios found in the tests classpath.
-- `DebugCucumberTest.java`: a utility runnerm which will only execute the scenarios marked with the `@debug` tag. See the section “[Tips to run and debug a single test](#tips-to-run-and-debug-a-single-test)” below for more details.
+Remember that the EPUBCheck test suite includes two JUnit runners for Cucumber tests: `RunCucumberTest` and `DebugCucumberTest`.
+When running `RunCucumberTest`, all the scenarios described in all the feature files (found in the tests classpath) will be evaluated.
+In other words, this will run the entire suite of functional tests.
+However, when writing tests, you may want to run only the tests from a single feature, or even a single test in the feature.
+This is doable with the `DebugCucumberTest` runner.
 
+The `DebugCucumberTest` runner will only execute the features or scenarios annotated with a `@debug` tag.
+The tag must be set on a single line above the line starting with the `Feature` or `Scenario` keywords.
 
+For instance, the following scenario will be enabled when using the debug runner:
 
-_TODO_: describe how to debug a single Cucumber test, using the `@debug` tag.
+```
+  @debug
+  Scenario: invalid EPUB
+    When checking EPUB 'schema-error'
+    Then error RSC-005 is reported
+    And no other errors or warnings are reported
+```
+
+The `DebugCucumberTest` runner will also write EPUBCheck’s log to the standard output. 
+This is useful to inspect the exact messages reported by the tool when running a scenario.
+
+When you've finished writing or debugging a test or group of tests, please remove all the `@debug` tags, to not commit them to the code base.
 
 ### 1.5.4. Troubleshooting
 
