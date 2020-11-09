@@ -8,7 +8,7 @@ __Basic example__ (snippet):
 File epubFile = new File("/path/to/your/epub/file.epub");
 
 // simple constructor; errors are printed on stderr stream
-EPUBCheck epubcheck = new EPUBCheck(epubFile);
+EpubCheck epubcheck = new EpubCheck(epubFile);
 
 // validate() returns true if no errors or warnings are found
 boolean result = epubcheck.validate();
@@ -29,7 +29,7 @@ To use it as a library in your project, use the dependency information matching 
 
 ```xml
 <dependency>
-    <groupId>org.idpf</groupId>
+    <groupId>org.w3c</groupId>
     <artifactId>epubcheck</artifactId>
     <version>4.2.4</version>
 </dependency>
@@ -38,29 +38,29 @@ To use it as a library in your project, use the dependency information matching 
 ### Apache Buildr
 
 ```ruby
-'org.idpf:epubcheck:jar:4.2.4'
+'org.w3c:epubcheck:jar:4.2.4'
 ```
 
 ### Apache Ivy
 
 ```xml
-<dependency org="org.idpf" name="epubcheck" rev="4.2.4" />
+<dependency org="org.w3c" name="epubcheck" rev="4.2.4" />
 ```
 
 ### Gradle
 
 ```groovy
-compile group: 'org.idpf', name: 'epubcheck', version: '4.2.4'
+compile group: 'org.w3c', name: 'epubcheck', version: '4.2.4'
 ```
 
 ### Grails
 
 ```groovy
-compile 'org.idpf:epubcheck:4.2.4'
+compile 'org.w3c:epubcheck:4.2.4'
 ```
 
 ### Scala SBT
 
 ```scala
-libraryDependencies += "org.idpf" % "epubcheck" % "4.2.4"
+libraryDependencies += "org.w3c" % "epubcheck" % "4.2.4"
 ```
