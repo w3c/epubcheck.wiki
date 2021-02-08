@@ -11,9 +11,14 @@ The applications in the list below provide a user-friendly graphical user interf
 * [ePub Checker](https://itunes.apple.com/us/app/epub-checker/id453480324) for Mac _(Mac App Store only)_
 * [epubcheck GUI](http://www.publishing-systems.org/downloads.php) for Linux / Windows ([video tutorial](https://vimeo.com/132641131))
 * [ECheck](https://github.com/josejuanqm/ECheck) for Mac
+* [EPUB Validator (beta)](http://validator.idpf.org/) Web-hosted validation with results displayed in an HTML page. Limited to files 10MB or less in size.
 
 ## Other tools
 
 * [epubchecker](https://github.com/chialab/epubchecker), a command-line interface and Node.js library for running EPUBCheck, by @chialab.
 * [EPUB3-tests](https://github.com/wareid/EPUB3-tests), a convenient script for running a folder of files through EPUBCheck and outputting results in a single text file, by @wareid.
 
+## Integrated validation
+
+* [Oxygen Editor](https://www.oxygenxml.com/) -- includes integrated support for running EPUBCheck on publications
+* [Sigil](https://www.mobileread.com/forums/showthread.php?p=2950625#post2950625) -- plugin for checking the currently loaded publication
