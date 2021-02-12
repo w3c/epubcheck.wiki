@@ -15,8 +15,10 @@ The applications in the list below provide a user-friendly graphical user interf
 
 ## Integrated validation
 
-* [Oxygen Editor](https://www.oxygenxml.com/) -- includes integrated support for running EPUBCheck on publications
-* [Sigil](https://www.mobileread.com/forums/showthread.php?p=2950625#post2950625) -- plugin for checking the currently loaded publication
+The following editing tools for EPUB publications include support for running EPUBCheck from within the application.
+
+* [Oxygen Editor](https://www.oxygenxml.com/) includes integrated support for running EPUBCheck on publications
+* [Sigil](https://sigil-ebook.com/) supports a [plugin](https://www.mobileread.com/forums/showthread.php?p=2950625#post2950625) for checking the currently loaded publication
 
 ## Other tools
 
